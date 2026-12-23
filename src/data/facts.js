@@ -9,6 +9,8 @@
 //  - Open questions live in OPEN_QUESTIONS below so nothing is silently assumed.
 //  - Update TRACTION and MRR_TRACKER monthly; everything else follows.
 
+import { BRAND } from './brand.js';
+
 // ── Product status (confirmed) ────────────────────────────────────────────────
 export const PRODUCT = {
   stage: 'MVP',
@@ -32,39 +34,46 @@ export const THEMES = {
 
 // ── Traction (confirmed) ──────────────────────────────────────────────────────
 export const TRACTION_FACTS = {
-  asOf: '2026-11',
+  asOf: '2026-12-21',
   firstUserDate: '2026-09-02', // first official user
-  activeUsers: 20, // 8 on 13 Oct, 11 on 22 Oct, 12 on 30 Oct, 20 on 18 Nov 2026
-  paidUsers: 4,
-  mrr: 120, // subscription revenue only (4 x $30 Starter, gross); about $114 after Stripe fees; no tax charged (sole proprietor under the GST threshold); transaction fees tracked separately
-  paidMarketing: false,
-  // 4 of 20 is a tiny sample: describe it as an early signal, never as a conversion rate.
-  earlySignalNote: '4 of 20 users are paying: an early signal, not a conversion rate.',
+  activeUsers: 23, // see USER_SNAPSHOTS for the dated history
+  paidUsers: 5,    // all five on Starter
+  mrr: 150,        // 5 x $29.99 Starter = $149.95 gross, shown as $150; subscription revenue only, no tax charged (sole proprietor under the GST threshold)
+  mrrNet: 144,     // after Stripe's 2.9% + 30c on each $29.99 charge: 5 x $28.82 = $144.10
+  paidMarketing: false, // every paying customer so far came from meeting them in person
+  // 5 of 23 is a tiny sample: describe it as an early signal, never as a conversion rate.
+  earlySignalNote: '5 of 23 sign-ups are paying: an early signal, not a conversion rate.',
 };
 
 // One row per month. Add a row each month; the Financials page reads this.
 export const MRR_TRACKER = [
   { month: '2026-10', activeUsers: 12, paidUsers: 2, mrr: 60 },
-  { month: '2026-11', activeUsers: 20, paidUsers: 4, mrr: 120 }, // 18 Nov 2026
+  { month: '2026-11', activeUsers: 20, paidUsers: 4, mrr: 120 }, // 18 Nov 2026 (old $30 Starter price)
+  { month: '2026-12', activeUsers: 23, paidUsers: 5, mrr: 150 }, // 21 Dec 2026 ($29.99 Starter)
 ];
 
 // Dated snapshots of user growth, for a growth chart later. Add one when you check the numbers.
 // Launch-week figures are approximate (first official user 2 Sept 2026; about a week after launch).
 export const USER_SNAPSHOTS = [
-  { when: 'launch week (about 9 Sep 2026)', users: 3,  paying: 1 },
-  { when: '2026-10-13',                      users: 8,  paying: 2 },
-  { when: '2026-10-22',                      users: 11, paying: 2 },
-  { when: '2026-10-30',                      users: 12, paying: 2 },
-  { when: '2026-11-18',                      users: 20, paying: 4 },
+  { date: '2026-09-02', users: 1,  paying: 0, note: 'first official user' },
+  { date: '2026-09-09', users: 3,  paying: 0, approx: true, note: 'launch week (approximate)' },
+  { date: '2026-10-13', users: 8,  paying: 2 },
+  { date: '2026-10-22', users: 11, paying: 2 },
+  { date: '2026-10-30', users: 12, paying: 2 },
+  { date: '2026-11-18', users: 20, paying: 4 },
+  { date: '2026-12-21', users: 23, paying: 5 },
 ];
 
-// Paying merchants (4, all on Starter). Circle of Care gave verbal consent to show their website and maybe logo.
-// Sirie Limitless replaced Huchflex (that merchant changed course). Consent for Sirie, Bruce Tails and Julz Creations: to confirm.
+// Paying merchants (5, all on Starter), with the date each started paying (founder, 2026-12-21).
+// Circle of Care gave verbal consent to show their website and maybe logo. Others: consent to confirm before showing names publicly.
+export const LAUNCH_DATE = '2026-09-02'; // approximate ("September 2nd-ish")
 export const PAYING_MERCHANTS = [
-  { name: 'Circle of Care Counselling', url: 'https://circleofcarecounselling.com', consent: 'verbal: website, maybe logo' },
-  { name: 'Sirie Limitless', url: 'https://sirielc.org', consent: 'to confirm (new business name)' },
-  { name: 'Bruce Tails', url: 'https://bruce-tails-r8g.peakenterprise.ca', consent: 'to confirm' },
-  { name: 'Julz Creations', url: 'https://www.julzzcreations.ca', consent: 'to confirm' },
+  { name: 'Sirie Limitless', short: 'Sirie', since: '2026-09-16', url: 'https://sirielc.org', consent: 'to confirm' },
+  { name: 'Circle of Care Counselling', short: 'Circle of Care', since: '2026-10-05', url: 'https://circleofcarecounselling.com', consent: 'verbal: website, maybe logo' },
+  { name: 'Bruce Tails', short: 'Bruce Tails', since: '2026-11-03', url: 'https://bruce-tails-r8g.peakenterprise.ca', consent: 'to confirm' },
+  { name: 'Julz Creations', short: 'Julz Creations', since: '2026-11-14', approx: true, url: 'https://www.julzzcreations.ca', consent: 'to confirm' },
+  // Name to confirm (founder: "24 something"); day in December unknown, placed mid-month.
+  { name: 'TheAugust24Creations', short: 'August24', since: '2026-12-10', approx: true, monthOnly: true, url: null, consent: 'to confirm (name too)' },
 ];
 
 // Sites shown as product proof. Lumina is the founder's own live business (not a paying account).
@@ -72,27 +81,29 @@ export const PAYING_MERCHANTS = [
 export const LIVE_SITES = [
   { name: 'Circle of Care', host: 'circleofcarecounselling.com', url: 'https://circleofcarecounselling.com', paying: true,  kind: 'Counselling practice', shot: null },
   { name: 'Sirie', host: 'sirielc.org', url: 'https://sirielc.org', paying: true,  kind: 'Paying merchant', shot: null },
-  { name: 'Bruce Tails', host: 'bruce-tails-r8g.peakenterprise.ca', url: 'https://bruce-tails-r8g.peakenterprise.ca', paying: true,  kind: 'Paying merchant', shot: null },
+  { name: 'Bruce Tails', host: 'bruce-tails-r8g.peakenterprise.ca', url: 'https://bruce-tails-r8g.peakenterprise.ca', paying: true,  kind: 'Paying merchant', shot: 'bruce-tails.jpg', shotHeight: 5843 },
   { name: 'Julz Creations', host: 'julzzcreations.ca', url: 'https://www.julzzcreations.ca', paying: true,  kind: 'Paying merchant', shot: null },
-  { name: 'Lumina', host: 'luminaco.skin', url: 'https://luminaco.skin', paying: false, tag: 'Founder brand', kind: 'Founder\'s own live business', shot: null },
+  { name: 'Lumina', host: 'luminaco.skin', url: 'https://luminaco.skin', paying: false, tag: 'Founder brand', kind: 'Founder\'s own brand', shot: 'lumina.jpg', shotHeight: 5417 },
 ];
 
-// Projects live on Peak (replaces Momentum and Mizzie). Links and screenshots to come.
+// Projects live on Kambrel (replaces Momentum and Mizzie). Links and screenshots to come.
 export const LIVE_PROJECTS = [];
 
 // ── Pricing (confirmed, per month, CAD) ───────────────────────────────────────
 export const PLANS = [
-  { id: 'starter', name: 'Starter', price: 30,    display: '$30' },
-  { id: 'grow',    name: 'Grow',    price: 49.99, display: '$50' }, // show as $50
-  { id: 'pro',     name: 'Pro',     price: 100,   display: '$100' },
+  { id: 'starter', name: 'Starter', price: 29.99, display: '$29.99' },
+  { id: 'grow',    name: 'Grow',    price: 49.97, display: '$49.97' },
+  { id: 'pro',     name: 'Pro',     price: 99.99, display: '$99.99' },
 ];
-export const TRANSACTION_FEE = '0.5–1%'; // confirmed by Hikmah
-// Free plan (minimal storage) exists. Grow and Pro include a 3-day free trial.
-export const FREE_PLAN = { name: 'Free', price: 0, note: 'minimal storage' };
-export const TRIAL = { days: 3, plans: ['Grow', 'Pro'] };
-export const ARPU_TODAY = 30; // real: both paying merchants are on Starter
-// Illustrative mix: 60% Starter / 30% Grow / 10% Pro = $42.997, shown as $43
-export const ARPU_MIX = Math.round(0.6 * 30 + 0.3 * 49.99 + 0.1 * 100);
+// Fee on each sale, on top of Stripe's own processing: 0% on every paid plan, a flat 2% on Free.
+export const SALE_FEE = { paid: 0, free: 2 };
+export const TRANSACTION_FEE = '0% on paid plans, 2% on Free';
+// Free plan: the Beacon card plus a small landing page. It is the way in to Starter, not a plan to sell on.
+export const FREE_PLAN = { name: 'Free', price: 0, note: 'Beacon card + landing page' };
+export const TRIAL = { days: 0, plans: [] }; // no trial: the Free plan replaced it
+export const ARPU_TODAY = 29.99; // real: all five paying merchants are on Starter
+// Illustrative mix: 60% Starter / 30% Grow / 10% Pro = $42.98, shown as $43
+export const ARPU_MIX = Math.round(0.6 * 29.99 + 0.3 * 49.97 + 0.1 * 99.99);
 
 // ── The ask (confirmed) ───────────────────────────────────────────────────────
 export const ASK = {
@@ -152,14 +163,14 @@ export const MARKET_FACTS = {
   },
   usSmallBusinesses: { value: 36207130, share: '99.9%', nonEmployer: 30400000,
     source: 'SBA Office of Advocacy, FAQ About Small Business 2026 (advocacy.sba.gov); non-employer split from SBA 2025 Small Business Profile' },
-  // Closest published category to Peak. Analyst firms disagree on size because they define the market differently.
+  // Closest published category to Kambrel. Analyst firms disagree on size because they define the market differently.
   globalEcommercePlatform: { y2025: '$9.07 billion', y2030: '$16.5 billion', cagr: '12.7%',
     source: 'MarketsandMarkets, via ResearchAndMarkets (Business Wire, Aug 2025)',
     caveat: 'Other analyst firms publish different sizes (for example $6.1B in 2023 for "e-commerce software"), so show it as one estimate, not a fact.' },
 };
 
-// Canadian small EMPLOYER businesses (1-99 employees) in the industries where Peak's customer types sit.
-// This is an upper bound by industry, not a count of businesses that fit Peak: it includes some that do not (heavy manufacturing, care homes).
+// Canadian small EMPLOYER businesses (1-99 employees) in the industries where Kambrel's customer types sit.
+// This is an upper bound by industry, not a count of businesses that fit Kambrel: it includes some that do not (heavy manufacturing, care homes).
 // Non-employer businesses (sole operators) are not split by industry here; see OPEN_QUESTIONS.
 export const TARGET_INDUSTRIES = [
   { industry: 'Professional, scientific and technical services', small: 150105 },
@@ -219,10 +230,10 @@ export const BUILD = { apiEndpoints: 23, dbTables: 21 };
 
 // ── Approved wording ──────────────────────────────────────────────────────────
 export const WORDING = {
-  oneDatabase: 'Peak puts costing, inventory, storefront, bookings and customers in one database, so there is nothing to sync.',
+  oneDatabase: `${BRAND.name} puts costing, inventory, storefront, bookings and customers in one database, so there is nothing to sync.`,
   competition:
     'Shopify has no native production costing, so makers add a separate costing app and keep two systems in sync. ' +
-    'Peak puts costing, inventory, storefront, bookings and customers in one database, so there is nothing to sync.',
+    `${BRAND.name} puts costing, inventory, storefront, bookings and customers in one database, so there is nothing to sync.`,
   weakness: 'No strong brand identity yet; a rename is planned.',
 };
 
@@ -244,7 +255,7 @@ export const COMPETITOR_WATCH = [
     name: 'Khaime',
     url: 'https://khaime.com',
     does: 'Online store and payments for selling anywhere, with an AI agent that answers customers on WhatsApp, Instagram and Messenger.',
-    differs: 'Built for selling across borders and chat apps. No production costing, bookkeeping, scheduling or team tools are shown on their site. Peak is a connected back office for non-technical owners.',
+    differs: `Built for selling across borders and chat apps. No production costing, bookkeeping, scheduling or team tools are shown on their site. ${BRAND.name} is a connected back office for non-technical owners.`,
     ahead: 'An AI sales assistant on chat apps, 120+ currencies, a mobile app, and payment links and invoices.',
   },
   {
@@ -279,7 +290,7 @@ export const COMPETITOR_WATCH = [
     name: 'Zoho Commerce',
     url: 'https://www.zoho.com/commerce/',
     does: 'A drag-and-drop online store builder from Zoho with ready-made themes, unified online and offline inventory, email campaigns and no transaction fees. Part of the Zoho suite, which also offers CRM, bookings, calendar and marketing automation.',
-    differs: 'Zoho offers these as separate products in a large suite that the owner chooses and connects. Peak\'s modules share one database and one login from day one, set up for a non-technical owner.',
+    differs: `Zoho offers these as separate products in a large suite that the owner chooses and connects. ${BRAND.name}'s modules share one database and one login from day one, set up for a non-technical owner.`,
     ahead: 'A very large suite and brand, deep tools for companies that grow, and no transaction fees.',
   },
 ];

@@ -326,13 +326,13 @@ What is live: storefront, cart and checkout, connected shipping, scheduling, and
     id: "roadmap",
     number: "14",
     title: "Product Roadmap",
-    content: `Live now: ${PLATFORM.themes} storefront themes and ${PLATFORM.adminThemes} admin themes, custom domains, multi-tenant architecture, dual authentication, REST API, merchant dashboard, storefront, cart and checkout, shipping, scheduling, Stripe Connect payments, Costing, Customers, Tasks, Email, and all content modules.
+    content: `Live now: website and shop, bookings with deposits, payments, shipping labels, custom domains, the free Beacon digital card, and 11 website themes, all live on ${COMPANY.name}.
 
 Growth stages (paying merchants): Stage 1 is ${n(ST1.payingUsers)}, Stage 2 is ${n(ST2.payingUsers)}, Stage 3 is ${n(ST3.payingUsers)}, and then we hire for marketing and branding.
 
-Product next: a fifth storefront theme (Soft Matter, in progress) and the Canadian GST/HST tax engine. Custom domains are already live.
+Next: Connect, so customers can book and buy straight from DMs, WhatsApp and Instagram; a social content calendar for merchants; Compass for running a small team; and the Market Report (planned, not built), a free public site where people find craft, farmers and holiday markets near them and vendors leave honest reports backed by proof they were there. Markets are listed widely and marked verified through vendor reports or a vetted organizer; paying never hides a bad report. Market vendors are exactly the micro businesses ${COMPANY.name} serves, so it doubles as a way in. Booking booths through it comes later, once Events is built.
 
-Later: AI Agent API enabling ChatGPT or Claude to search inventory and place orders, an internal AI merchant assistant, and US market entry.`,
+Later: an agent for every business that books, sells and follows up on its own; Amazon and Walmart for online sellers; and a mobile app with point of sale.`,
   },
 
   {

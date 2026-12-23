@@ -5,25 +5,16 @@
 // a clip is missing or fails to load, so a deck never gets stuck.
 //
 // Folder layout (files named slide-01.mp3 … slide-NN.mp3, in slide order):
-//   public/downloads/audio/        → investor deck (existing)
-//   public/downloads/audio/demo/   → product demo deck (drop files here)
+//   public/downloads/audio/<deck id>/
 
 export const AUDIO_ENABLED = true;
 
 const BASE = import.meta.env.BASE_URL || './';
 
-export const DECK_AUDIO = {
-  investor: {
-    dir: 'downloads/audio',
-    // Clip lengths (regenerated Nov 2026) - used only as the timer fallback if a file fails.
-    // Slides 11 and 12 have no clip: they use the default timer.
-    fallbackMs: [34000, 30000, 32500, 31000, 29500, 25500, 24500, 18500, 23500, 68500],
-  },
-  demo: {
-    dir: 'downloads/audio/demo',
-    fallbackMs: null, // uses each slide's `autoMs`, else the theme default
-  },
-};
+// No narration yet (voiceover still to decide). To add one, drop the clips in
+// public/downloads/audio/<deck id>/ and list the deck here, e.g.
+//   investor: { dir: 'downloads/audio/investor', fallbackMs: null },
+export const DECK_AUDIO = {};
 
 export const deckHasAudio = (deckId) => AUDIO_ENABLED && !!DECK_AUDIO[deckId];
 

@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { useTheme } from '../../context/ThemeContext.jsx';
 import { useIsMobile } from '../../hooks/useIsMobile.js';
 import { FOUNDER } from '../../data/founder.js';
-import { COMPANY, FOUNDER_INFO } from '../../data/config.js';
+import { FOUNDER_INFO } from '../../data/config.js';
+import { BRAND } from '../../data/brand.js';
+import Wordmark from '../Wordmark.jsx';
 
 export default function Footer() {
   const { theme } = useTheme();
@@ -21,13 +23,11 @@ export default function Footer() {
         justifyContent: 'space-between',
         alignItems: 'center',
       }}>
-        <span style={{ fontFamily: theme.fonts.display, fontSize: '14px', fontStyle: theme.type.displayStyle, fontWeight: theme.type.displayWeight, color: t.text }}>
-          {COMPANY.name}
-        </span>
-        <span style={{ fontFamily: theme.fonts.mono, fontSize: '8px', color: t.textFaint, letterSpacing: '0.1em' }}>
+        <Wordmark size={17} />
+        <span style={{ fontFamily: theme.fonts.mono, fontSize: '11px', color: t.textFaint, letterSpacing: '0.1em' }}>
           © {new Date().getFullYear()} {FOUNDER.name}
         </span>
-        <a href={FOUNDER_INFO.github} target="_blank" rel="noreferrer" style={{ fontFamily: theme.fonts.mono, fontSize: '8px', color: t.accent, textDecoration: 'none', letterSpacing: '0.08em' }}>
+        <a href={FOUNDER_INFO.github} target="_blank" rel="noreferrer" style={{ fontFamily: theme.fonts.body, fontSize: '14px', fontWeight: 500, color: t.accent, textDecoration: 'none' }}>
           GitHub →
         </a>
       </footer>
@@ -38,7 +38,7 @@ export default function Footer() {
     <footer style={{
       borderTop: `1px solid ${t.border}`,
       background: t.bg,
-      padding: `28px ${theme.space.pagePadding}`,
+      padding: `36px ${theme.space.pagePadding}`,
       display: 'grid',
       gridTemplateColumns: '1fr auto 1fr',
       alignItems: 'center',
@@ -46,12 +46,10 @@ export default function Footer() {
     }}>
       {/* Left */}
       <div>
-        <span style={{ fontFamily: theme.fonts.display, fontSize: '16px', fontStyle: theme.type.displayStyle, fontWeight: theme.type.displayWeight, color: t.text, marginRight: '12px' }}>
-          {COMPANY.name}
-        </span>
-        <span style={{ fontFamily: theme.fonts.mono, fontSize: '8px', color: t.textFaint, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-          Investor Pitch · {new Date().getFullYear()}
-        </span>
+        <Wordmark size={20} />
+        <div style={{ fontFamily: theme.fonts.body, fontSize: '14px', color: t.textMuted, marginTop: '6px' }}>
+          {BRAND.tagline}.
+        </div>
       </div>
 
       {/* Center links */}
@@ -63,13 +61,12 @@ export default function Footer() {
           { to: '/downloads',  label: 'Downloads'    },
         ].map(({ to, label }) => (
           <Link key={to} to={to} style={{
-            fontFamily: theme.fonts.mono, fontSize: '9px',
-            color: t.textFaint, textDecoration: 'none',
-            letterSpacing: '0.1em', textTransform: 'uppercase',
+            fontFamily: theme.fonts.body, fontSize: '14px', fontWeight: 500,
+            color: t.textMuted, textDecoration: 'none',
             transition: 'color 0.15s',
           }}
             onMouseEnter={e => e.target.style.color = t.accent}
-            onMouseLeave={e => e.target.style.color = t.textFaint}
+            onMouseLeave={e => e.target.style.color = t.textMuted}
           >
             {label}
           </Link>
@@ -78,10 +75,10 @@ export default function Footer() {
 
       {/* Right */}
       <div style={{ textAlign: 'right' }}>
-        <span style={{ fontFamily: theme.fonts.mono, fontSize: '9px', color: t.textFaint, letterSpacing: '0.08em' }}>
+        <span style={{ fontFamily: theme.fonts.body, fontSize: '14px', color: t.textMuted }}>
           Built by {FOUNDER.name} ·{' '}
         </span>
-        <a href={FOUNDER_INFO.github} target="_blank" rel="noreferrer" style={{ fontFamily: theme.fonts.mono, fontSize: '9px', color: t.accent, textDecoration: 'none', letterSpacing: '0.08em' }}>
+        <a href={FOUNDER_INFO.github} target="_blank" rel="noreferrer" style={{ fontFamily: theme.fonts.body, fontSize: '14px', fontWeight: 500, color: t.accent, textDecoration: 'none' }}>
           GitHub →
         </a>
       </div>

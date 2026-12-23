@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useIsMobile } from '../hooks/useIsMobile.js';
 import { useTheme } from '../context/ThemeContext.jsx';
-import { generateBusinessPlanPDF, generatePitchDeckPDF, generateFinancialsPDF } from '../utils/generatePDF.js';
-import { generatePitchDeckPPTX } from '../utils/generatePPTX.js';
+import { generateBusinessPlanPDF, generateFinancialsPDF } from '../utils/generatePDF.js';
 import { downloadDeckPDF, downloadDeckPPTX } from '../utils/deckExport.js';
 import { DECK_LIST } from '../data/decks/index.js';
+import PageHeader from '../components/PageHeader.jsx';
 
 const IconDocument = ({ size = 18, color = 'currentColor' }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -19,15 +19,6 @@ const IconDocument = ({ size = 18, color = 'currentColor' }) => (
 const IconPresentation = ({ size = 18, color = 'currentColor' }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
     <rect x="2" y="3" width="20" height="14" rx="2"/>
-    <line x1="8" y1="21" x2="16" y2="21"/>
-    <line x1="12" y1="17" x2="12" y2="21"/>
-  </svg>
-);
-
-const IconSlides = ({ size = 18, color = 'currentColor' }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="2" y="3" width="20" height="14" rx="2"/>
-    <path d="M10 8l4 3-4 3V8z" fill={color} stroke={color} strokeWidth="1"/>
     <line x1="8" y1="21" x2="16" y2="21"/>
     <line x1="12" y1="17" x2="12" y2="21"/>
   </svg>
@@ -63,176 +54,95 @@ const IconSpinner = ({ size = 13, color = 'currentColor' }) => (
 );
 
 // ─── DOWNLOAD REGISTRY ─────────────────────────────────────────────────────────
-// Deck downloads are generated FROM the deck registry (data/decks/index.js), so
-// adding a deck there adds its PDF + PPTX here with no edits to this page.
-// A deck can opt into bespoke exporters below; everything else uses the generic
-// slide-data exporter in utils/deckExport.js.
-const CUSTOM_DECK_EXPORTERS = {
-  investor: { pdf: generatePitchDeckPDF, pptx: generatePitchDeckPPTX },
-};
-
-const deckDownloads = DECK_LIST.flatMap((deck) => {
-  const custom = CUSTOM_DECK_EXPORTERS[deck.id];
-  const n = deck.slides.length;
-  return [
-    {
-      id: `${deck.id}-pdf`, title: deck.name, format: 'PDF', Icon: IconPresentation,
-      desc: `${n}-slide deck for ${deck.audience.toLowerCase()}. Landscape.`,
-      action: (theme) => (custom ? custom.pdf(theme) : downloadDeckPDF(theme, deck)),
-    },
-    {
-      id: `${deck.id}-pptx`, title: deck.name, format: 'PPTX', Icon: IconSlides,
-      desc: 'Editable PowerPoint with presenter notes. Uses active theme colours.',
-      action: (theme) => (custom ? custom.pptx(theme) : downloadDeckPPTX(theme, deck)),
-    },
-  ];
-});
+// Deck downloads come FROM the deck registry (data/decks/index.js), so adding a
+// deck there adds it here with no edits to this page. Each page of a deck
+// download is a picture of the real slide (utils/deckExport.js).
+const deckDownloads = DECK_LIST.map((deck) => ({
+  id: deck.id, title: deck.name, Icon: IconPresentation,
+  desc: `${deck.slides.length} slides for ${deck.audience.toLowerCase()}, exactly as presented. The PowerPoint keeps the speaker notes.`,
+  formats: [
+    { id: `${deck.id}-pdf`, label: 'PDF', action: (theme) => downloadDeckPDF(theme, deck) },
+    { id: `${deck.id}-pptx`, label: 'PowerPoint', action: (theme) => downloadDeckPPTX(theme, deck) },
+  ],
+}));
 
 const DOWNLOADS = [
-  {
-    id: 'plan-pdf', title: 'Business Plan', format: 'PDF', Icon: IconDocument,
-    desc: 'Full 10-section business plan. Generated from live content.',
-    action: (theme) => generateBusinessPlanPDF(theme),
-  },
   ...deckDownloads,
   {
-    id: 'financials-pdf', title: 'Financial Projections', format: 'PDF', Icon: IconChart,
-    desc: 'Unit economics, 3-year milestones, funding breakdown.',
-    action: (theme) => generateFinancialsPDF(theme),
+    id: 'plan', title: 'Business Plan', Icon: IconDocument,
+    desc: 'The full business plan, made from the plan page.',
+    formats: [{ id: 'plan-pdf', label: 'PDF', action: (theme) => generateBusinessPlanPDF(theme) }],
+  },
+  {
+    id: 'financials', title: 'Financial Projections', Icon: IconChart,
+    desc: 'Unit economics, growth stages and how the funding is used.',
+    formats: [{ id: 'financials-pdf', label: 'PDF', action: (theme) => generateFinancialsPDF(theme) }],
   },
 ];
 
 export default function DownloadsPage() {
   const { theme } = useTheme();
   const isMobile = useIsMobile();
-  const pad = isMobile ? '16px' : theme.space.pagePadding;
+  const pad = isMobile ? '20px' : theme.space.pagePadding;
   const t = theme.colors;
   const [loading, setLoading] = useState({});
   const [done, setDone] = useState({});
 
-  const handleDownload = async (dl) => {
-    setLoading(l => ({ ...l, [dl.id]: true }));
-    setDone(d => ({ ...d, [dl.id]: false }));
+  const handleDownload = async (f) => {
+    setLoading(l => ({ ...l, [f.id]: true }));
+    setDone(d => ({ ...d, [f.id]: false }));
     try {
-      await dl.action(theme);
-      setDone(d => ({ ...d, [dl.id]: true }));
-      setTimeout(() => setDone(d => ({ ...d, [dl.id]: false })), 3000);
+      await f.action(theme);
+      setDone(d => ({ ...d, [f.id]: true }));
+      setTimeout(() => setDone(d => ({ ...d, [f.id]: false })), 3000);
     } catch (err) {
       console.error('Download failed:', err);
     } finally {
-      setLoading(l => ({ ...l, [dl.id]: false }));
+      setLoading(l => ({ ...l, [f.id]: false }));
     }
   };
 
   return (
     <div style={{ minHeight: '100vh', background: t.bg, paddingTop: theme.space.navHeight }}>
-      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+      <style>{`@keyframes spin { to { transform: rotate(360deg); } } .k-dl:hover:not(:disabled) { transform: translateY(-1px); } .k-dl { transition: transform .2s ease, background .2s ease; } .k-dl:focus-visible { outline: 3px solid ${t.accent}; outline-offset: 2px; }`}</style>
 
-      {/* Header */}
-      <div style={{ padding: `48px ${pad} 32px`, borderBottom: `1px solid ${t.border}` }}>
-        <p style={{ fontFamily: theme.fonts.mono, fontSize: theme.type.monoSize, color: t.accent, letterSpacing: theme.type.monoTracking, textTransform: 'uppercase', marginBottom: '8px' }}>
-          Downloads
-        </p>
-        <h1 style={{ fontFamily: theme.fonts.display, fontSize: theme.type.headSize, fontWeight: theme.type.headWeight, fontStyle: theme.type.headStyle, color: t.text, marginBottom: '12px' }}>
-          Take everything with you.
-        </h1>
-        <p style={{ fontFamily: theme.fonts.body, fontSize: '13px', color: t.textMuted, lineHeight: 1.6, maxWidth: '520px' }}>
-          All files generated instantly from live app content. Always current — no uploads needed.
-        </p>
-      </div>
+      <PageHeader eyebrow="Downloads" title="Take everything with you." lead="Every file is made in your browser from the site's own content, so it always matches what you see here." />
 
-      {/* Cards */}
-      <div style={{ padding: `40px ${pad}` }}>
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
-          maxWidth: '900px',
-          border: `1px solid ${t.border}`,
-          borderRadius: '4px',
-          overflow: 'hidden',
-        }}>
-          {DOWNLOADS.map((dl, i) => {
-            const isLoading = loading[dl.id];
-            const isDone = done[dl.id];
-            const col = i % 2;
-            const row = Math.floor(i / 2);
-            const totalRows = Math.ceil(DOWNLOADS.length / 2);
-            const isLastRow = row === totalRows - 1;
-
-            return (
-              <div key={dl.id} style={{
-                padding: '32px 32px 28px',
-                borderRight: (!isMobile && col === 0) ? `1px solid ${t.border}` : 'none',
-                borderBottom: !isLastRow ? `1px solid ${t.border}` : 'none',
-                display: 'flex', flexDirection: 'column', gap: '20px',
-              }}>
-                {/* Icon + format badge */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <div style={{
-                    width: 40, height: 40,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    border: `1px solid ${t.border}`,
-                    borderRadius: theme.space.radiusLg || '6px',
-                  }}>
-                    <dl.Icon size={18} color={t.accent} />
-                  </div>
-                  <span style={{
-                    fontFamily: theme.fonts.mono, fontSize: '8px',
-                    color: t.accent, letterSpacing: '0.18em',
-                    border: `1px solid ${t.accent}`,
-                    padding: '3px 7px',
-                    borderRadius: theme.space.radius || '2px',
-                  }}>
-                    {dl.format}
-                  </span>
-                </div>
-
-                {/* Text */}
-                <div style={{ flex: 1 }}>
-                  <h3 style={{ fontFamily: theme.fonts.display, fontSize: '19px', fontWeight: theme.type.headWeight, fontStyle: theme.type.headStyle, color: t.text, marginBottom: '6px', lineHeight: 1.2 }}>
-                    {dl.title}
-                  </h3>
-                  <p style={{ fontFamily: theme.fonts.body, fontSize: '13px', color: t.textMuted, lineHeight: 1.65 }}>
-                    {dl.desc}
-                  </p>
-                </div>
-
-                {/* Button */}
-                <button
-                  onClick={() => handleDownload(dl)}
-                  disabled={isLoading}
-                  style={{
-                    background: isDone ? (t.positive || t.accent) : 'none',
-                    border: `1px solid ${isDone ? (t.positive || t.accent) : isLoading ? t.textFaint : t.accent}`,
-                    color: isDone ? (theme.isLight ? '#fff' : t.bg) : isLoading ? t.textFaint : t.accent,
-                    padding: '10px 16px',
-                    borderRadius: theme.space.radius || '4px',
-                    cursor: isLoading ? 'wait' : 'pointer',
-                    fontFamily: theme.fonts.mono, fontSize: '10px',
-                    letterSpacing: '0.12em',
-                    transition: 'all 0.2s ease',
-                    display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'center',
-                    width: '100%',
-                  }}
-                >
-                  {isLoading ? (
-                    <><IconSpinner size={13} color={t.textFaint} /> GENERATING...</>
-                  ) : isDone ? (
-                    <><IconCheck size={13} color={theme.isLight ? '#fff' : t.bg} /> DOWNLOADED</>
-                  ) : (
-                    <><IconDownload size={13} color={t.accent} /> DOWNLOAD {dl.format}</>
-                  )}
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Footer note */}
-      <div style={{ padding: `0 ${pad} 48px`, fontFamily: theme.fonts.mono, fontSize: '8px', color: t.textFaint, letterSpacing: '0.12em', lineHeight: 2 }}>
-        GENERATED CLIENT-SIDE · NO SERVER · NO STALE FILES<br />
-        CONTENT UPDATES IN /DATA/ ARE REFLECTED INSTANTLY IN ALL DOWNLOADS
+      <div style={{ padding: `8px ${pad} 72px`, display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, minmax(0, 1fr))', gap: isMobile ? 14 : 20, maxWidth: 1080 }}>
+        {DOWNLOADS.map((dl) => (
+          <div key={dl.id} style={{ background: t.surface, border: `1px solid ${t.border}`, borderRadius: theme.space.radiusLg, padding: isMobile ? '24px 22px' : '30px 30px 28px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+            <div style={{ width: 44, height: 44, display: 'grid', placeItems: 'center', background: t.chartSoft, borderRadius: theme.space.radius }}>
+              <dl.Icon size={20} color={t.chart} />
+            </div>
+            <div style={{ flex: 1 }}>
+              <h2 style={{ fontFamily: theme.fonts.display, fontSize: 22, fontWeight: 800, letterSpacing: '-0.02em', color: t.text, margin: '0 0 6px' }}>{dl.title}</h2>
+              <p style={{ fontFamily: theme.fonts.body, fontSize: 15, color: t.textMuted, lineHeight: 1.6, margin: 0 }}>{dl.desc}</p>
+            </div>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              {dl.formats.map((f, k) => {
+                const isLoading = loading[f.id];
+                const isDone = done[f.id];
+                const primary = k === 0;
+                return (
+                  <button key={f.id} className="k-dl" onClick={() => handleDownload(f)} disabled={isLoading}
+                    aria-label={`Download ${dl.title} as ${f.label}`}
+                    style={{
+                      background: isDone ? t.positive : primary ? t.text : 'transparent',
+                      color: isDone || primary ? t.bg : t.text,
+                      border: primary || isDone ? 'none' : `1px solid ${t.border}`,
+                      padding: '12px 20px', borderRadius: 999, cursor: isLoading ? 'wait' : 'pointer',
+                      fontFamily: theme.fonts.display, fontSize: 15, fontWeight: 800,
+                      display: 'inline-flex', alignItems: 'center', gap: 8,
+                    }}>
+                    {isLoading ? <><IconSpinner size={14} color="currentColor" /> Preparing…</>
+                      : isDone ? <><IconCheck size={14} color="currentColor" /> Downloaded</>
+                      : <><IconDownload size={14} color="currentColor" /> {f.label}</>}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

@@ -10,30 +10,30 @@ const ThemeContext = createContext(null);
 function buildScrollbarCSS(theme) {
   const t = theme.colors;
   // Firefox
-  const ffColor = `scrollbar-color: ${t.border} ${t.bgAlt};`;
+  const ffColor = `scrollbar-color: ${t.textFaint} ${t.bgAlt};`;
   // WebKit
   return `
     html { ${ffColor} scrollbar-width: thin; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: ${t.bgAlt}; }
     ::-webkit-scrollbar-thumb {
-      background: ${t.borderStrong};
-      border-radius: ${theme.space.radius === '0px' ? '0' : '3px'};
+      background: ${t.textFaint};
+      border-radius: 3px;
     }
-    ::-webkit-scrollbar-thumb:hover { background: ${t.accent}; }
+    ::-webkit-scrollbar-thumb:hover { background: ${t.accentFill}; }
     ::-webkit-scrollbar-corner { background: ${t.bgAlt}; }
   `;
 }
 
 export function ThemeProvider({ children }) {
   const [themeId, setThemeId] = useState(() => {
-    return localStorage.getItem('theapp-theme') || DEFAULT_THEME;
+    return localStorage.getItem('kambrel-site-theme') || DEFAULT_THEME;
   });
 
   const theme = THEMES[themeId] || THEMES[DEFAULT_THEME];
 
   useEffect(() => {
-    localStorage.setItem('theapp-theme', themeId);
+    localStorage.setItem('kambrel-site-theme', themeId);
 
     // ── Google Fonts
     const existingFont = document.getElementById('theme-font');
@@ -54,6 +54,8 @@ export function ThemeProvider({ children }) {
 
     // ── Body background (prevents flash on theme switch)
     document.body.style.background = theme.colors.bg;
+    document.body.style.color = theme.colors.text;
+    document.documentElement.style.colorScheme = theme.isLight ? 'light' : 'dark';
     document.body.style.transition = 'background 0.4s ease';
 
   }, [themeId, theme]);

@@ -13,7 +13,7 @@ function Section({ label, children, theme, isMobile }) {
       gap: '48px',
     }}>
       <div style={{
-        fontFamily: theme.fonts.mono, fontSize: '9px',
+        fontFamily: theme.fonts.mono, fontSize: '11px',
         color: t.accent, letterSpacing: theme.type.monoTracking,
         textTransform: 'uppercase',
         marginBottom: isMobile ? '16px' : '0',
@@ -109,9 +109,9 @@ export default function AboutPage() {
             <div key={e.company} style={{ padding: '24px 28px', border: `1px solid ${t.border}`, borderRadius: theme.space.radiusLg || '4px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '4px', marginBottom: '4px' }}>
                 <span style={{ fontFamily: theme.fonts.body, fontSize: '14px', fontWeight: 500, color: t.text }}>{e.role}</span>
-                <span style={{ fontFamily: theme.fonts.mono, fontSize: '9px', color: t.textFaint, letterSpacing: '0.05em' }}>{e.period}</span>
+                <span style={{ fontFamily: theme.fonts.mono, fontSize: '11px', color: t.textFaint, letterSpacing: '0.05em' }}>{e.period}</span>
               </div>
-              <div style={{ fontFamily: theme.fonts.mono, fontSize: '9px', color: t.accent, letterSpacing: '0.1em', marginBottom: '12px' }}>
+              <div style={{ fontFamily: theme.fonts.mono, fontSize: '11px', color: t.accent, letterSpacing: '0.1em', marginBottom: '12px' }}>
                 {e.company} · {e.location}
               </div>
               {e.highlights.map((h, i) => (
@@ -123,7 +123,7 @@ export default function AboutPage() {
             </div>
           ))}
           <div>
-            <p style={{ fontFamily: theme.fonts.mono, fontSize: '9px', color: t.accent, letterSpacing: theme.type.monoTracking, textTransform: 'uppercase', marginBottom: '10px' }}>Education</p>
+            <p style={{ fontFamily: theme.fonts.mono, fontSize: '11px', color: t.accent, letterSpacing: theme.type.monoTracking, textTransform: 'uppercase', marginBottom: '10px' }}>Education</p>
             {FOUNDER.education.map(e => (
               <p key={e} style={{ fontFamily: theme.fonts.body, fontSize: '13px', color: t.textMuted, lineHeight: 1.7 }}>{e}</p>
             ))}

@@ -42,7 +42,7 @@ export const FOUNDER = {
       url: `https://${COMPANY.url}`,
       desc: "e-commerce platform. React 19, Supabase, Stripe, monorepo.",
     },
-    // Projects live on Peak: add entries to LIVE_PROJECTS in facts.js (name, url, desc).
+    // Projects live on Kambrel: add entries to LIVE_PROJECTS in facts.js (name, url, desc).
     ...LIVE_PROJECTS,
   ],
 

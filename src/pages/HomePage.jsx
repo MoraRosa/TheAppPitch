@@ -2,7 +2,13 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext.jsx';
 import { useIsMobile } from '../hooks/useIsMobile.js';
-import { COMPANY, TRACTION } from '../data/config.js';
+import { TRACTION } from '../data/config.js';
+import { LAUNCH_DATE } from '../data/facts.js';
+import { BRAND } from '../data/brand.js';
+import BrandLogo from '../components/BrandLogo.jsx';
+
+const EASE = [0.22, 1, 0.36, 1];
+const launched = new Date(`${LAUNCH_DATE}T12:00:00`).toLocaleDateString('en-CA', { month: 'long', year: 'numeric' });
 
 export default function HomePage() {
   const { theme } = useTheme();
@@ -10,84 +16,74 @@ export default function HomePage() {
   const isMobile = useIsMobile();
   const pad = isMobile ? '20px' : theme.space.pagePadding;
 
+  // The tagline, with its last two words in orange.
+  const words = BRAND.tagline.split(' ');
+  const lead = words.slice(0, -2).join(' ');
+  const tail = words.slice(-2).join(' ');
+
   const stats = [
-    { value: String(TRACTION.activeUsers), label: 'Active users on the live platform' },
-    { value: `$${TRACTION.mrr}`, label: `MRR today · ${TRACTION.paidUsers} paying merchants` },
-    { value: '23+',   label: 'API endpoints built' },
-    { value: '1',     label: 'Developer. No team yet.' },
+    { value: String(TRACTION.activeUsers), label: 'Businesses signed up' },
+    { value: String(TRACTION.paidUsers), label: 'Paying customers, all met in person' },
+    { value: `$${TRACTION.mrr}`, label: 'Monthly recurring revenue' },
+    { value: launched, label: 'Launched', small: true },
   ];
+
+  const btn = { textDecoration: 'none', padding: isMobile ? '13px 22px' : '15px 28px', borderRadius: 999, fontFamily: theme.fonts.display, fontSize: 16, fontWeight: 800, display: 'inline-block' };
 
   return (
     <div style={{ minHeight: '100vh', background: t.bg, paddingTop: theme.space.navHeight }}>
-      {/* Hero */}
       <section style={{
-        minHeight: isMobile ? 'auto' : `calc(100vh - ${theme.space.navHeight})`,
-        padding: isMobile
-          ? `48px ${pad} 48px`
-          : `clamp(64px, 12vh, 140px) ${pad}`,
-        display: 'flex', flexDirection: 'column', justifyContent: 'center',
-        borderBottom: `1px solid ${t.border}`,
-        position: 'relative', overflow: 'hidden',
+        minHeight: isMobile ? 'auto' : `calc(78vh - ${theme.space.navHeight})`,
+        padding: isMobile ? `44px ${pad} 40px` : `clamp(56px, 10vh, 120px) ${pad}`,
+        display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1.15fr 1fr', alignItems: 'center', gap: isMobile ? 32 : 48,
       }}>
-        {!theme.isLight && (
-          <div style={{ position: 'absolute', top: '10%', right: '5%', width: '400px', height: '400px', background: `radial-gradient(ellipse, ${t.accent}06 0%, transparent 70%)`, pointerEvents: 'none' }} />
-        )}
+        <div>
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }}
+            style={{ fontFamily: theme.fonts.mono, fontSize: theme.type.monoSize, color: t.accent, letterSpacing: theme.type.monoTracking, textTransform: 'uppercase', margin: '0 0 22px' }}>
+            Investor pitch · Calgary, Canada · {new Date().getFullYear()}
+          </motion.p>
 
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }}
-          style={{ fontFamily: theme.fonts.mono, fontSize: theme.type.monoSize, color: t.accent, letterSpacing: theme.type.monoTracking, textTransform: 'uppercase', marginBottom: '20px' }}>
-          Investor Pitch · Canada · {new Date().getFullYear()}
-        </motion.p>
+          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
+            style={{ fontFamily: theme.fonts.display, fontSize: isMobile ? 'clamp(36px, 10vw, 52px)' : theme.type.displaySize, fontWeight: 800, letterSpacing: '-0.04em', color: t.text, lineHeight: 1.02, margin: '0 0 26px', maxWidth: 760 }}>
+            {lead} <span style={{ color: t.accentInk }}>{tail}.</span>
+          </motion.h1>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}
-          style={{ fontFamily: theme.fonts.display, fontSize: isMobile ? 'clamp(28px, 8vw, 48px)' : theme.type.displaySize, fontWeight: theme.type.displayWeight, fontStyle: theme.type.displayStyle, color: t.text, lineHeight: 1.1, maxWidth: '900px', marginBottom: '24px' }}>
-          Small businesses are paying for 10 tools when one should do.
-        </motion.h1>
+          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE, delay: 0.25 }}
+            style={{ fontFamily: theme.fonts.body, fontSize: isMobile ? 17 : 20, color: t.textMuted, lineHeight: 1.55, maxWidth: 580, margin: '0 0 36px' }}>
+            {BRAND.name} runs the whole business for micro businesses: website, bookings, payments, shipping and customers, in one place and working from day one. No plugins, no integrations, no tech team.
+          </motion.p>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
-          style={{ fontFamily: theme.fonts.body, fontSize: isMobile ? '15px' : '17px', fontWeight: theme.type.bodyWeight, color: t.textMuted, lineHeight: 1.75, maxWidth: '580px', marginBottom: '40px' }}>
-          {COMPANY.name} is the complete business platform for small brands and makers — storefront, CRM, production costing, and task management in one subscription. Built in Canada.
-        </motion.p>
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.4 }}
+            style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+            <Link to="/pitch" style={{ ...btn, background: t.accentFill, color: t.onAccent, boxShadow: `0 10px 24px ${t.accentSoft}` }}>View the pitch decks</Link>
+            <Link to="/plan" style={{ ...btn, background: t.surface, color: t.text, boxShadow: `inset 0 0 0 1px ${t.border}` }}>Business plan</Link>
+            <Link to="/downloads" style={{ ...btn, color: t.textMuted, fontWeight: 700, padding: '15px 12px' }}>Downloads ↓</Link>
+          </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3 }}
-          style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-          <Link to="/pitch" style={{ background: t.accent, color: theme.isLight ? '#fff' : t.bg, textDecoration: 'none', padding: isMobile ? '12px 24px' : '14px 32px', borderRadius: theme.space.radius || '6px', fontFamily: theme.fonts.body, fontSize: '14px', fontWeight: 500 }}>
-            View Pitch Deck →
-          </Link>
-          <Link to="/plan" style={{ background: 'none', color: t.text, textDecoration: 'none', padding: isMobile ? '12px 24px' : '14px 32px', border: `1px solid ${t.border}`, borderRadius: theme.space.radius || '6px', fontFamily: theme.fonts.body, fontSize: '14px' }}>
-            Business Plan
-          </Link>
-          <Link to="/downloads" style={{ background: 'none', color: t.textMuted, textDecoration: 'none', padding: isMobile ? '12px 24px' : '14px 32px', fontFamily: theme.fonts.body, fontSize: '14px' }}>
-            ↓ Downloads
-          </Link>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.3 }}
+          style={{ display: 'flex', justifyContent: isMobile ? 'flex-start' : 'center' }}>
+          <BrandLogo width={isMobile ? 340 : 600} />
         </motion.div>
       </section>
 
-      {/* Stats — 2×2 on mobile, 4×1 on desktop */}
-      <section style={{
-        display: 'grid',
-        gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(4, 1fr)',
-        borderBottom: `1px solid ${t.border}`,
-      }}>
-        {stats.map((stat, i) => (
-          <motion.div key={stat.label}
-            initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 + i * 0.08 }}
-            style={{
-              padding: isMobile ? '24px 20px' : '40px 40px',
-              borderRight: (isMobile ? i % 2 === 0 : i < stats.length - 1) ? `1px solid ${t.border}` : 'none',
-              borderBottom: isMobile && i < 2 ? `1px solid ${t.border}` : 'none',
-            }}>
-            <div style={{ fontFamily: theme.fonts.display, fontSize: isMobile ? 'clamp(24px, 7vw, 36px)' : 'clamp(28px, 4vw, 48px)', fontWeight: theme.type.displayWeight, fontStyle: theme.type.displayStyle, color: t.text, lineHeight: 1, marginBottom: '8px' }}>
-              {stat.value}
-            </div>
-            <div style={{ fontFamily: theme.fonts.mono, fontSize: isMobile ? '7px' : theme.type.monoSize, color: t.accent, letterSpacing: theme.type.monoTracking, textTransform: 'uppercase', lineHeight: 1.4 }}>
-              {stat.label}
-            </div>
-          </motion.div>
-        ))}
+      <section style={{ padding: `0 ${pad} ${isMobile ? '48px' : '88px'}` }}>
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(4, 1fr)', gap: isMobile ? 12 : 20 }}>
+          {stats.map((stat, i) => (
+            <motion.div key={stat.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 + i * 0.08, ease: EASE }}
+              style={{ background: t.surface, border: `1px solid ${t.border}`, borderRadius: theme.space.radiusLg, padding: isMobile ? '20px 18px' : '30px 30px' }}>
+              <div style={{ fontFamily: theme.fonts.display, fontWeight: 700, fontSize: stat.small ? (isMobile ? 22 : 30) : (isMobile ? 34 : 52), letterSpacing: '-0.03em', color: t.text, lineHeight: 1, marginBottom: 10, minHeight: isMobile ? 0 : 52, display: 'flex', alignItems: 'flex-end' }}>
+                {stat.value}
+              </div>
+              <div style={{ fontFamily: theme.fonts.body, fontSize: isMobile ? 13 : 15, color: t.textMuted, lineHeight: 1.4 }}>
+                {stat.label}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+        <p style={{ fontFamily: theme.fonts.mono, fontSize: 12, color: t.textFaint, letterSpacing: '0.06em', margin: '16px 0 0' }}>
+          As of {new Date(`${TRACTION.asOf}T12:00:00`).toLocaleDateString('en-CA', { day: 'numeric', month: 'long', year: 'numeric' })}. Revenue is subscriptions only.
+        </p>
       </section>
     </div>
   );

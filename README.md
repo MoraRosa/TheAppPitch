@@ -1,6 +1,6 @@
-# Peak Enterprise — Investor Pitch Site
+# Kambrel: Investor Pitch Site
 
-A premium React + Vite pitch showcase for Peak Enterprise, featuring 4 fully independent design themes, a fullscreen cinematic pitch deck presenter with auto-play mode, interactive financial charts, and a complete readable business plan.
+The pitch site for Kambrel, the all-in-one tool for business success. It has the two decks (Investor Pitch and Product Demo), a full-screen presenter with auto play, the business plan, financial projections and downloads. The name, domain, email, tagline and logo all come from `src/data/brand.js`.
 
 ## Quick Start
 
@@ -41,82 +41,55 @@ Use relative asset paths such as `./demo-assets/...` instead of `/demo-assets/..
 
 ```
 src/
-├── data/               ← All content. Theme-agnostic. Edit here.
-│   ├── slides.js       ← 10 pitch deck slides
-│   ├── plan.js         ← 10 business plan sections
-│   ├── financials.js   ← Projections, unit economics, charts data
-│   └── founder.js      ← Your name, bio, background ← FILL THIS IN
-│
-├── themes/             ← One folder per theme. Self-contained.
-│   ├── index.js        ← Theme registry (add new themes here)
-│   ├── manuscript/     ← A: Founder's Manuscript (warm ivory, editorial)
-│   ├── brutalist/      ← C: Warm Brutalist (cream, terracotta, hard borders)
-│   ├── editorial/      ← D: Dark Editorial (near-black, champagne gold)
-│   └── canadian/       ← E: Canadian Print (white, black, red)
-│
-├── context/
-│   └── ThemeContext.jsx ← Theme state, font injection, localStorage persist
-│
-├── hooks/
-│   ├── usePitchControls.js  ← Slide nav, fullscreen, auto-play, keyboard
-│   └── useScrollReveal.js   ← IntersectionObserver scroll animations
-│
-├── components/
-│   ├── nav/            ← Nav bar with settings button
-│   ├── settings/       ← Theme switcher dropdown (extensible)
-│   └── pitch/
-│       ├── SlideRenderer.jsx  ← 4 unique theme treatments per slide
-│       └── PresentMode.jsx    ← Fullscreen presenter UI
-│
-└── pages/              ← One file per route. Thin composition only.
-    ├── HomePage.jsx
-    ├── AboutPage.jsx
-    ├── PitchPage.jsx
-    ├── PlanPage.jsx
-    ├── FinancialsPage.jsx
-    └── DownloadsPage.jsx
+├── data/
+│   ├── brand.js        ← Name, domain, email, tagline, logo style. The one place they live.
+│   ├── facts.js        ← Every number and claim, with sources.
+│   ├── decks/index.js  ← The deck list (Investor Pitch, Product Demo).
+│   └── plan.js         ← Business plan content.
+├── kambrel/            ← The decks: tokens, presenter, sounds, one file per slide.
+│   ├── slides/         ← Investor Pitch slides.
+│   └── demo/           ← Product Demo slides.
+├── themes/kambrel/     ← The site theme: Day (Warm Ivory) and Night (Deep Midnight).
+├── components/         ← Nav, footer, bottom nav, page header, wordmark, animated logo.
+├── pages/              ← One file per page.
+└── utils/              ← PDF and PowerPoint downloads.
+public/
+├── brand/              ← Animated logos: <style>-light.svg and <style>-dark.svg.
+├── decks/<deck>/NN.jpg ← A picture of each slide, used for previews and downloads.
+├── proof/              ← Customer site screenshots for the Traction slide.
+└── sound/              ← The deck's notification ping.
 ```
 
 ---
 
-## Before You Present
+## After Changing a Slide
 
-1. **Fill in your name and bio** → `src/data/founder.js`
-2. **Add PDF files** → `public/downloads/theapp-business-plan.pdf`, `theapp-pitch-deck.pdf`, `theapp-financials.pdf`
-3. **Run deploy** → `npm run deploy`
+Refresh the slide pictures so the previews and downloads match:
+
+1. `npm run dev`
+2. `npm i -D playwright && npx playwright install chromium` (first time only)
+3. `node scripts/deck-stills.mjs`
 
 ---
 
-## Pitch Presenter Controls
+## Swapping the Logo
+
+Set `logoStyle` in `src/data/brand.js` to `'lift'` or `'postmark'`. A new logo needs two files in `public/brand/`: `<style>-light.svg` and `<style>-dark.svg`.
+
+---
+
+## Presenter Keys
 
 | Key | Action |
 |-----|--------|
 | `→` or `Space` | Next slide |
 | `←` | Previous slide |
-| `A` | Toggle auto-play |
-| `ESC` | Exit fullscreen |
+| `A` | Auto play on or off |
+| `S` | Sound on or off |
+| `N` | Speaker notes |
+| `F` | Full screen |
+| `Esc` | Leave the presenter |
 
-Auto-play timing is set per theme in `src/themes/[theme]/tokens.js` → `motion.autoSlide` (milliseconds).
+Each slide's auto-play time is `autoMs` in `src/kambrel/deck.js` and `src/kambrel/demo/deck.js`.
 
----
-
-## Adding a New Theme
-
-1. Create `src/themes/yourtheme/tokens.js` (copy any existing tokens file as template)
-2. Add to `src/themes/index.js` registry
-3. Add a case to `SlideRenderer.jsx` for the new theme's unique slide design
-4. Done — the nav settings dropdown picks it up automatically
-
----
-
-## Phase 2 — Coming Later
-
-- **ElevenLabs voice narration** → audio files per slide, synced to auto-play timer
-- **Product tour overlay** → Shepherd.js or custom, for Peak Enterprise MVP onboarding demo
-- **Auto-present with timed animations** → slide elements animate in sequence per slide
-
----
-
-## docs/
-
-`docs/aesthetic-explorer.jsx` — Interactive reference showing all theme aesthetics. Open as a React artifact to compare themes visually.
+Deep links: `#/pitch/investor?slide=3` opens slide 3; add `&auto=1&sound=1` to start auto play with sound.

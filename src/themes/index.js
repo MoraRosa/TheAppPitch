@@ -1,33 +1,19 @@
 // ─── THEME REGISTRY ───────────────────────────────────────────────────────────
-// Add new themes here. Nothing else in the app needs to change.
-// Each theme exports: tokens, fonts, id, name, description.
+// One brand theme in two modes (founder, 2026-12-22: the five old site themes
+// are gone). To add a mode, add it here; nothing else needs to change.
 
-export { MANUSCRIPT } from './manuscript/tokens.js';
-export { BRUTALIST }  from './brutalist/tokens.js';
-export { EDITORIAL }  from './editorial/tokens.js';
-export { CANADIAN }   from './canadian/tokens.js';
-export { SHOWROOM }   from './showroom/tokens.js';
+import { KAMBREL_DAY, KAMBREL_NIGHT } from './kambrel/tokens.js';
 
-import { MANUSCRIPT } from './manuscript/tokens.js';
-import { BRUTALIST }  from './brutalist/tokens.js';
-import { EDITORIAL }  from './editorial/tokens.js';
-import { CANADIAN }   from './canadian/tokens.js';
-import { SHOWROOM }   from './showroom/tokens.js';
+export { KAMBREL_DAY, KAMBREL_NIGHT };
 
 export const THEMES = {
-  manuscript: MANUSCRIPT,
-  brutalist:  BRUTALIST,
-  editorial:  EDITORIAL,
-  canadian:   CANADIAN,
-  showroom:   SHOWROOM,
+  kambrel:      KAMBREL_DAY,
+  kambrelNight: KAMBREL_NIGHT,
 };
 
 export const THEME_LIST = [
-  { id: 'canadian',   label: 'Canadian Print',          icon: '●' },
-  { id: 'manuscript', label: 'Founder\'s Manuscript',  icon: '✦' },
-  { id: 'brutalist',  label: 'Warm Brutalist',          icon: '▲' },
-  { id: 'editorial',  label: 'Dark Editorial',          icon: '◆' },
-  { id: 'showroom',   label: 'Showroom',                icon: '✷' },
+  { id: 'kambrel',      label: 'Day',   note: 'Warm Ivory' },
+  { id: 'kambrelNight', label: 'Night', note: 'Deep Midnight' },
 ];
 
-export const DEFAULT_THEME = 'canadian';
+export const DEFAULT_THEME = 'kambrel';

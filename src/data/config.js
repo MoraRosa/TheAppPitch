@@ -1,18 +1,19 @@
 // ─── CONFIG ─────────────────────────────────────────────────────────────────────
 // Names, links and display shapes. Every number comes from facts.js.
-// To rename the app, change COMPANY.name here; it updates everywhere.
+// The name, domain, email and tagline come from brand.js (the one place they live).
 
 import {
   PLANS, FREE_PLAN, TRIAL, THEMES, TRANSACTION_FEE, ARPU_TODAY, ARPU_MIX, ASK, TRACTION_FACTS, BUILD,
   UNIT_ECON_MODEL, MARKET_FACTS, TARGET_INDUSTRIES_TOTAL, USE_OF_FUNDS, MODULES, stageLadder,
 } from './facts.js';
+import { BRAND } from './brand.js';
 
 // ── Company ───────────────────────────────────────────────────────────────────
 export const COMPANY = {
-  name:           'Peak',
-  tagline:        'One platform. Every operation.',
-  url:            'peakenterprise.ca',
-  email:          'hello@peakenterprise.ca',
+  name:           BRAND.name,
+  tagline:        BRAND.tagline,
+  url:            BRAND.domain,
+  email:          BRAND.email,
   location:       'Calgary, Alberta, Canada',
   legalStructure: 'Sole proprietorship (federal incorporation planned at launch)',
   founded:        '2026',
@@ -25,7 +26,7 @@ export const FOUNDER_INFO = {
   title:    'Founder & Full-Stack Developer',
   location: 'Calgary, Alberta, Canada',
   github:   'https://github.com/MoraRosa',
-  email:    'info@theapp.ca',
+  email:    BRAND.email,
   linkedin: null, // add when ready
 };
 
@@ -112,7 +113,7 @@ export const FUNDING = {
 
 // ── Platform / Tech ───────────────────────────────────────────────────────────
 export const PLATFORM = {
-  stack:      ['React', 'Supabase', 'Stripe Connect', 'Vercel', 'Fastify'],
+  stack:      ['React', 'Supabase', 'Stripe Connect', 'Fly.io', 'Fastify'],
   themes:     THEMES.liveCount,
   themeNames: THEMES.storefront.map(t => t.name),
   adminThemes: THEMES.adminCount,

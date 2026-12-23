@@ -69,7 +69,7 @@ export default function BottomNav() {
     <nav style={{
       position: 'fixed', bottom: 0, left: 0, right: 0,
       height: BOTTOM_NAV_HEIGHT,
-      background: t.bg,
+      background: theme.isLight ? 'rgba(255,244,227,0.92)' : 'rgba(16,26,52,0.92)',
       borderTop: `1px solid ${t.border}`,
       display: 'flex', alignItems: 'stretch',
       zIndex: 100,
@@ -87,8 +87,8 @@ export default function BottomNav() {
             alignItems: 'center', justifyContent: 'center',
             gap: '3px',
             textDecoration: 'none',
-            color: isActive ? t.accent : t.textFaint,
-            borderTop: isActive ? `2px solid ${t.accent}` : '2px solid transparent',
+            color: isActive ? t.text : t.textFaint,
+            borderTop: isActive ? `2px solid ${t.accentFill}` : '2px solid transparent',
             transition: 'color 0.15s, border-color 0.15s',
             paddingBottom: '2px',
           })}
@@ -97,10 +97,9 @@ export default function BottomNav() {
             <>
               <Icon size={20} color={isActive ? t.accent : t.textFaint} />
               <span style={{
-                fontFamily: theme.fonts.mono,
-                fontSize: '8px',
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
+                fontFamily: theme.fonts.body,
+                fontSize: '11px',
+                fontWeight: 500,
                 lineHeight: 1,
               }}>
                 {label}

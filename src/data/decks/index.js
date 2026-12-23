@@ -1,43 +1,34 @@
 // ─── DECK REGISTRY ─────────────────────────────────────────────────────────────
 // Add new decks here. Nothing else in the app needs to change.
-// Each deck: { id, name, tagline, audience, slides, visuals, suggestedTheme }
+// Each deck draws its own slides on a 1920 x 1080 stage (src/kambrel/) and uses
+// the Kambrel presenter. The old Peak-era decks were removed on 2026-12-22.
 
-import { INVESTOR_SLIDES } from './investorSlides.js';
-import { DEMO_SLIDES } from './demoSlides.js';
-import { INVESTOR_VISUALS } from '../../components/pitch/visuals/investorVisuals.jsx';
-import { DEMO_VISUALS, RoadmapClimb, LiveDemoPippa } from '../../components/pitch/visuals/demoVisuals.jsx';
+import { KAMBREL_SLIDES } from '../../kambrel/deck.js';
+import { KAMBREL_DEMO_SLIDES } from '../../kambrel/demo/deck.js';
 
 export const DECKS = {
   investor: {
     id: 'investor',
     name: 'Investor Pitch',
-    tagline: 'The ask, the market, and the traction.',
-    audience: 'Investors & grant reviewers',
-    slides: INVESTOR_SLIDES,
-    // Sprint 2: problem + solution reuse the animated demo components (flood, module cards).
-    visuals: {
-      ...INVESTOR_VISUALS,
-      problem: DEMO_VISUALS.problem,
-      solution: DEMO_VISUALS.platform,
-      roadmap: RoadmapClimb,            // Sprint 3: the funding stages as a mountain climb
-      close: LiveDemoPippa,             // closing slide with the QR (Pippa)
-      differentiator: DEMO_VISUALS['storefront-theme'], // instant theme switching
-      competition: DEMO_VISUALS.portal,                 // the seams between tools
-    },
-    suggestedTheme: 'canadian',
-    animated: true,
+    tagline: 'The question, the business, the traction and the vision.',
+    audience: 'Investors and grant reviewers',
+    slides: KAMBREL_SLIDES,
+    stills: 'decks/investor',   // public/decks/investor/NN.jpg, used for downloads
+    custom: true,
   },
   demo: {
     id: 'demo',
     name: 'Product Demo',
-    tagline: 'What the platform actually does — click around and see.',
-    audience: 'Customers & merchants',
-    slides: DEMO_SLIDES,
-    visuals: DEMO_VISUALS,
-    suggestedTheme: 'showroom',
-    animated: true, // slide-open reveals + ambient backdrop (see components/pitch/motion.jsx)
+    tagline: 'For owners: what you get, one idea per slide.',
+    audience: 'Micro business owners',
+    slides: KAMBREL_DEMO_SLIDES,
+    stills: 'decks/demo',
+    custom: true,
   },
 };
+
+// Old addresses still open the right deck (links already shared).
+export const DECK_ALIASES = { kambrel: 'investor', kambrelDemo: 'demo' };
 
 export const DECK_LIST = [DECKS.investor, DECKS.demo];
 

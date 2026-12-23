@@ -1,3 +1,5 @@
+import PageHeader from '../components/PageHeader.jsx';
+import { BRAND } from '../data/brand.js';
 import { useTheme } from '../context/ThemeContext.jsx';
 import { useIsMobile } from '../hooks/useIsMobile.js';
 import { PLAN_SECTIONS } from '../data/plan.js';
@@ -27,7 +29,7 @@ function BlockLabel({ text, theme }) {
 function BlockCallout({ text, theme }) {
   const t = theme.colors;
   return (
-    <div style={{ borderLeft: `3px solid ${t.accent}`, padding: '16px 20px', margin: '4px 0 20px', background: `${t.accent}08`, borderRadius: '0 4px 4px 0' }}>
+    <div style={{ borderLeft: `3px solid ${t.accentFill}`, padding: '16px 20px', margin: '4px 0 20px', background: t.accentSoft, borderRadius: '0 12px 12px 0' }}>
       <p style={{ fontFamily: theme.fonts.body, fontSize: theme.type.bodySize, fontWeight: '500', color: t.text, lineHeight: 1.75, margin: 0 }}>
         {text}
       </p>
@@ -60,11 +62,11 @@ function BlockWeakness({ block, theme, isMobile }) {
       </div>
       <div style={{ display: isMobile ? 'block' : 'grid', gridTemplateColumns: '1fr 1fr' }}>
         <div style={{ padding: isMobile ? '12px 16px' : '16px 20px', borderRight: isMobile ? 'none' : `1px solid ${t.border}`, borderBottom: isMobile ? `1px solid ${t.border}` : 'none' }}>
-          <p style={{ fontFamily: theme.fonts.mono, fontSize: '8px', letterSpacing: '0.12em', color: t.textFaint, textTransform: 'uppercase', marginBottom: '6px' }}>The Challenge</p>
+          <p style={{ fontFamily: theme.fonts.mono, fontSize: '11px', letterSpacing: '0.12em', color: t.textFaint, textTransform: 'uppercase', marginBottom: '6px' }}>The Challenge</p>
           <p style={{ fontFamily: theme.fonts.body, fontSize: '13px', color: t.textMuted, lineHeight: 1.7, margin: 0 }}>{block.challenge}</p>
         </div>
         <div style={{ padding: isMobile ? '12px 16px' : '16px 20px', background: `${t.accent}06` }}>
-          <p style={{ fontFamily: theme.fonts.mono, fontSize: '8px', letterSpacing: '0.12em', color: t.accent, textTransform: 'uppercase', marginBottom: '6px' }}>How We Overcome It</p>
+          <p style={{ fontFamily: theme.fonts.mono, fontSize: '11px', letterSpacing: '0.12em', color: t.accent, textTransform: 'uppercase', marginBottom: '6px' }}>How We Overcome It</p>
           <p style={{ fontFamily: theme.fonts.body, fontSize: '13px', color: t.textMuted, lineHeight: 1.7, margin: 0 }}>{block.mitigation}</p>
         </div>
       </div>
@@ -84,13 +86,13 @@ function BlockSwot({ block, theme, isMobile }) {
     <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '1px', background: t.border, border: `1px solid ${t.border}`, borderRadius: '4px', overflow: 'hidden', marginBottom: '24px' }}>
       {quadrants.map((q) => (
         <div key={q.label} style={{ background: t.bg, padding: isMobile ? '16px' : '20px 24px' }}>
-          <p style={{ fontFamily: theme.fonts.mono, fontSize: '8px', letterSpacing: '0.12em', color: q.color, textTransform: 'uppercase', marginBottom: '12px' }}>
+          <p style={{ fontFamily: theme.fonts.mono, fontSize: '11px', letterSpacing: '0.12em', color: q.color, textTransform: 'uppercase', marginBottom: '12px' }}>
             {q.label}
           </p>
           <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
             {q.items.map((item, j) => (
               <li key={j} style={{ display: 'flex', gap: '10px', marginBottom: '7px' }}>
-                <span style={{ color: q.color, fontFamily: theme.fonts.mono, fontSize: '9px', marginTop: '4px', flexShrink: 0 }}>—</span>
+                <span style={{ color: q.color, fontFamily: theme.fonts.mono, fontSize: '11px', marginTop: '4px', flexShrink: 0 }}>—</span>
                 <span style={{ fontFamily: theme.fonts.body, fontSize: '12px', color: t.textMuted, lineHeight: 1.65 }}>{item}</span>
               </li>
             ))}
@@ -120,7 +122,7 @@ function BlockRows({ items, theme, isMobile }) {
 
 function BlockCompetitors({ items, theme, isMobile }) {
   const t = theme.colors;
-  const head = { fontFamily: theme.fonts.mono, fontSize: '9px', letterSpacing: '0.1em', textTransform: 'uppercase', color: t.textFaint };
+  const head = { fontFamily: theme.fonts.mono, fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: t.textFaint };
   const cell = { fontFamily: theme.fonts.body, fontSize: '13px', color: t.textMuted, lineHeight: 1.65, margin: 0 };
   const cols = '150px 1fr 1fr 1fr';
   const Label = ({ children }) => <p style={{ ...head, margin: '0 0 4px' }}>{children}</p>;
@@ -128,7 +130,7 @@ function BlockCompetitors({ items, theme, isMobile }) {
     <div style={{ marginBottom: '24px', border: `1px solid ${t.border}`, borderRadius: '4px', overflow: 'hidden' }}>
       {!isMobile && (
         <div style={{ display: 'grid', gridTemplateColumns: cols, gap: '24px', padding: '10px 20px', background: t.bgAlt, borderBottom: `1px solid ${t.border}` }}>
-          <span style={head}>Competitor</span><span style={head}>What they do</span><span style={head}>How they differ from Peak</span><span style={head}>Where they are ahead</span>
+          <span style={head}>Competitor</span><span style={head}>What they do</span><span style={head}>How they differ from {BRAND.name}</span><span style={head}>Where they are ahead</span>
         </div>
       )}
       {items.map((c, i) => (
@@ -137,7 +139,7 @@ function BlockCompetitors({ items, theme, isMobile }) {
             {c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer" style={{ color: t.accent, textDecoration: 'none', borderBottom: `1px solid ${t.accent}55` }}>{c.name} ↗</a> : <span style={{ color: t.text }}>{c.name}</span>}
           </p>
           <div style={{ marginBottom: isMobile ? '10px' : 0 }}>{isMobile && <Label>What they do</Label>}<p style={cell}>{c.does}</p></div>
-          <div style={{ marginBottom: isMobile ? '10px' : 0 }}>{isMobile && <Label>How they differ from Peak</Label>}<p style={cell}>{c.differs}</p></div>
+          <div style={{ marginBottom: isMobile ? '10px' : 0 }}>{isMobile && <Label>How they differ from {BRAND.name}</Label>}<p style={cell}>{c.differs}</p></div>
           <div>{isMobile && <Label>Where they are ahead</Label>}<p style={cell}>{c.ahead}</p></div>
         </div>
       ))}
@@ -222,14 +224,7 @@ export default function PlanPage() {
 
   return (
     <div style={{ minHeight: '100vh', background: t.bg, paddingTop: theme.space.navHeight }}>
-      <div style={{ padding: isMobile ? `40px ${pad} 24px` : `48px ${pad} 32px`, borderBottom: `1px solid ${t.border}` }}>
-        <p style={{ fontFamily: theme.fonts.mono, fontSize: theme.type.monoSize, color: t.accent, letterSpacing: theme.type.monoTracking, textTransform: 'uppercase', marginBottom: '8px' }}>
-          Business Plan · Full Document
-        </p>
-        <h1 style={{ fontFamily: theme.fonts.display, fontSize: theme.type.headSize, fontWeight: theme.type.headWeight, fontStyle: theme.type.headStyle, color: t.text }}>
-          {COMPANY.name} — Complete Business Plan
-        </h1>
-      </div>
+      <PageHeader eyebrow="Business plan · full document" title={`The ${COMPANY.name} business plan`} />
       {PLAN_SECTIONS.map(section => (
         <PlanSection key={section.id} section={section} theme={theme} isMobile={isMobile} />
       ))}
