@@ -3,7 +3,7 @@
 // To rename the app, update COMPANY.name in config.js, it updates everywhere.
 
 import { COMPANY, FOUNDER_INFO, TRACTION, PRICING, MARKET, STAGES, FUNDING, UNIT_ECON, PLATFORM } from './config.js';
-import { WORDING, TRIAL, COMPETITOR_WATCH } from './facts.js';
+import { TRIAL, COMPETITOR_WATCH } from './facts.js';
 
 const usd = n => `$${Math.round(n).toLocaleString()}`;
 const [ST1, ST2, ST3] = STAGES;
@@ -15,11 +15,11 @@ export const PLAN_SECTIONS = [
     number: "01",
     title: "Executive Summary",
     get content() {
-      return `${COMPANY.name} is a Canadian multi-tenant vertical SaaS platform that gives small business owners a complete, ready-to-operate online business from day one. Unlike Shopify, Squarespace, or any single-purpose tool, ${COMPANY.name} combines a fully themed customer storefront with an integrated merchant back-office, including customer management (Constellation), production costing (Pulse), task management (Compass), scheduling, email, blog, newsletter, reviews, FAQ, and legal tools, all in one platform, activated through a module toggle system.
+      return `${COMPANY.name} is a Canadian platform that gives micro businesses everything they need to get booked and get paid in one place: a website, online booking with deposits, a shop with shipping, payments, invoices, a customer list and a free Beacon digital card, all on one login.
 
-The platform is built for two customer types: small product-based businesses (beauty brands, skincare makers, small manufacturers, food producers) who need both a storefront and operational tools; and service-based businesses (fitness trainers, photographers, salons, therapists) who need a professional online presence with client-facing functionality.
+${COMPANY.name} serves micro businesses of every kind: senior care, babysitters, dog walkers, massage therapists, nail techs, hairstylists, painters, roofers, landscapers, bakers and more. Most of them run their business through DMs, texts and cash today. A single booking takes several messages back and forth, and getting paid can take weeks.
 
-${COMPANY.name} is live at MVP, built entirely by a solo Canadian developer. ${TRACTION.activeUsers} users are actively using the platform, ${TRACTION.paidUsers} have converted to paid, and subscription revenue is ${usd(TRACTION.mrr)} per month. That is an early signal, not yet a proven conversion rate.`;
+${COMPANY.name} is live, built by a solo Canadian founder. ${TRACTION.activeUsers} businesses have signed up, ${TRACTION.paidUsers} pay for a plan, and subscription revenue is ${usd(TRACTION.mrr)} per month. For the paying merchants, the time from first contact to getting paid fell from about two weeks to 18 minutes. That is an early signal, not yet a proven conversion rate.`;
     },
   },
 
@@ -28,15 +28,15 @@ ${COMPANY.name} is live at MVP, built entirely by a solo Canadian developer. ${T
     number: "02",
     title: "Company Description",
     get blocks() { return [
-      { type: 'text', text: `${COMPANY.name} is a Canadian-built, Alberta-founded SaaS company providing integrated operational infrastructure for small makers, independent brands, and service businesses. It is live at MVP with a working multi-tenant platform, ${TRACTION.activeUsers} active users, and ${TRACTION.paidUsers} paying merchants.` },
+      { type: 'text', text: `${COMPANY.name} is a Canadian-built, Alberta-founded SaaS company that gives micro businesses one simple place to get booked, sell and get paid. It is live, with ${TRACTION.activeUsers} active users, and ${TRACTION.paidUsers} paying merchants.` },
       { type: 'label', text: 'Mission' },
-      { type: 'callout', text: `To remove the operational chaos that prevents talented makers and small business owners from focusing on their craft, by replacing the spreadsheets, subscriptions, and workarounds with storefront, CRM, production costing, and task management in one integrated platform that just works.` },
+      { type: 'callout', text: `To give every micro business owner a business that runs without them chasing DMs, texts and payments, so they can spend their time on the work they are good at.` },
       { type: 'label', text: 'Vision' },
       { type: 'callout', text: `A Canada where every independent business owner has access to enterprise-grade tools, and the playing field between the solo founder and the funded company is finally level.` },
       { type: 'label', text: 'Who We Serve' },
-      { type: 'text', text: `Small product-based businesses, beauty brands, skincare makers, food producers, small manufacturers, who need both a storefront and production operations in one place. Service-based businesses, fitness trainers, photographers, salons, therapists, who need a professional online presence with client-facing booking and content tools.` },
+      { type: 'text', text: `Micro businesses of every kind, usually one to five people: senior care, babysitters, dog walkers, massage therapists, nail techs, hairstylists, painters, roofers, landscapers, cleaners, bakers and other home food sellers, and online shops. Some sell services, some sell products, and many do both.` },
       { type: 'label', text: 'What Need We Satisfy' },
-      { type: 'text', text: `Small business owners are currently paying $160–850/month across 6–10 disconnected tools that do not share data. There is no single platform built specifically for makers who need to track ingredients, calculate batch costs, manage suppliers, and run a storefront simultaneously. ${COMPANY.name} is that platform.` },
+      { type: 'text', text: `Most micro businesses run on DMs, texts and cash. A booking takes several messages, prices are \"DM for price\", and payment arrives days or weeks later, if at all. The owners who do try software end up stitching several tools together, or give up on a website they could not finish. ${COMPANY.name} replaces that with one link where customers book, buy and pay, set up for an owner who is not technical.` },
     ]; },
   },
 
@@ -45,11 +45,11 @@ ${COMPANY.name} is live at MVP, built entirely by a solo Canadian developer. ${T
     number: "03",
     title: "The Problem",
     get content() {
-      return `Small business owners are paying for 6–10 disconnected tools to run a basic online presence, between $160 and $850 per month, and none of these tools share data cleanly. Every integration is a maintenance burden. Every data silo is a missed insight.
+      return `Micro business owners are brutalized by the way they have to run their business today. A customer finds them on Instagram, Facebook or a flyer, then the back-and-forth starts: what are your prices, are you free Saturday, where are you, how do I pay. A single booking can take three or four messages, so ten clients means about thirty messages that should never have been needed. Every unanswered message is a lost customer.
 
-For product-based businesses, beauty brands, skincare makers, food producers, the problem is sharper. Shopify was built for retailers who buy finished goods and resell them. It was not built for makers who need to track raw ingredients, manage supplier relationships, calculate batch costs, and design packaging before a product ever goes on sale. They manage these critical operations in spreadsheets.
+Getting paid is just as slow. Owners chase e-transfers and cash, and for the merchants now on ${COMPANY.name}, the time from first contact to getting paid used to be about two weeks.
 
-The result: small makers are overpaying for tools that were not designed for them, or they are underequipped and running blind.`;
+The tools that exist were built for someone else. Website builders, store platforms and DM automation each solve one piece, cost a monthly fee each, and expect a technical owner to connect them. Many micro business owners try, stall on setting up a website, and go back to DMs.`;
     },
   },
 
@@ -58,15 +58,13 @@ The result: small makers are overpaying for tools that were not designed for the
     number: "04",
     title: "The Solution",
     get content() {
-      return `One platform. One login. Everything operational on day one.
+      return `One link. One login. Booked and paid without the back-and-forth.
 
-When a merchant signs up for ${COMPANY.name}, they choose their business type, pick a theme, and are operational without setting up a single integration.
+When an owner signs up for ${COMPANY.name}, they get a website on their own address, with their services, prices and products in one place. Customers pick a time, pay a deposit or buy, and the owner gets the booking and the money, with no DMs needed.
 
-The storefront is a fully themed customer-facing store powered by a curated theme engine, ${PLATFORM.themes} live, radically isolated design universes (${PLATFORM.themeNames.join(', ')}), with a fifth in progress. These are not color swaps. Each theme has its own typography, spacing, layout philosophy, animation system, component structure, and interaction design.
+What is live today: a website with ${PLATFORM.themes} designs to choose from; online booking with deposits; a shop with shipping labels; payments through Stripe; invoices; customers and orders in one list; custom domains; and the free Beacon card, a digital business card with a QR code that every owner can hand out.
 
-The merchant back-office includes products, orders, and inventory; Pulse for ingredient management, supplier tracking, batch costing, and QuickBooks sync; Constellation CRM for customer profiles and engagement analytics; Compass for task and project management; and complete content management for blog, FAQ, legal, newsletter, emails, reviews, and messages.
-
-The module system means merchants enable only what their business needs. The sidebar, routes, and buyer storefront all adapt to what is enabled.`;
+The owner turns on only what their business needs. A dog walker uses bookings, a baker uses the shop, and a painter uses invoices, all on the same login.`;
     },
   },
 
@@ -77,16 +75,17 @@ The module system means merchants enable only what their business needs. The sid
     get blocks() { return [
       { type: 'text', text: `${COMPANY.name} is a subscription-based SaaS platform. Merchants pay a monthly fee for access to the full module suite. There is no physical product, the service is the software.` },
       { type: 'label', text: 'What Makes It Unique' },
-      { type: 'text', text: `No competitor combines a fully themed storefront with production costing, CRM, and task management in a single platform. ${WORDING.competition} The radically isolated theme engine is not a color swap, each theme is architecturally distinct.` },
+      { type: 'text', text: `Website builders, booking tools, store platforms and DM automation each cover one piece. ${COMPANY.name} puts the website, bookings, shop, payments, invoices and customers on one login and one database, so there is nothing to connect. Each of the ${PLATFORM.themes} website designs is built for owners who are not technical, so the site looks finished on day one.` },
       { type: 'label', text: 'How It Will Be Used' },
       { type: 'text', text: `Merchants access ${COMPANY.name} through a web browser on desktop or mobile. Buyers access the merchant's public storefront through a custom-branded URL. No app install required for either party. Merchants configure their store once and operate continuously from the dashboard.` },
       { type: 'label', text: 'How Price Is Established' },
-      { type: 'text', text: `Pricing is based on a tiered subscription model anchored to competitor pricing and the value of tools replaced. There is a free plan with minimal storage, and paid plans of Starter ${PRICING.starter}, Grow ${PRICING.growth}, and Pro ${PRICING.pro} per month. Grow and Pro include a ${PRICING.trialDays}-day free trial. Plans are set against the cost of the separate tools a merchant would otherwise stack together. The first paying merchants are the first real validation of that pricing.` },
+      { type: 'text', text: `Pricing is based on a tiered subscription model anchored to competitor pricing and the value of tools replaced. There is a free plan with minimal storage, and paid plans of Starter ${PRICING.starter}, Grow ${PRICING.growth}, and Pro ${PRICING.pro} per month. The Free plan has no time limit, so owners can explore without a timer before choosing Starter; Grow and Pro also include a ${PRICING.trialDays}-day free trial. Plans are set against the cost of the separate tools a merchant would otherwise stack together. The first paying merchants are the first real validation of that pricing.` },
       { type: 'label', text: 'Competitive Advantages' },
       { type: 'bullets', items: [
-        `Production costing built in, Shopify has no native costing, so makers run a second app and keep two systems in sync`,
-        `Integrated storefront + back-office, competitors are either storefront-only or back-office-only`,
-        `Radically isolated theme engine, genuine design differentiation, not color variants`,
+        `One link for booking, buying and paying, which ends the DM back-and-forth`,
+        `Website, bookings, shop, payments and invoices on one login, where competitors cover one piece each`,
+        `Set up for non-technical owners, with designs that look finished from day one`,
+        `A free Beacon card that brings owners in before they pay`,
         `Canadian-built, resonates with local small business identity`,
         `Founder is a primary user (operates Lumina), product decisions come from lived experience`,
         `AI-native architecture, external API access ready for AI agent integration from day one`,
@@ -101,15 +100,15 @@ The module system means merchants enable only what their business needs. The sid
     number: "06",
     title: "Ideal Customer Profile",
     get blocks() { return [
-      { type: 'callout', text: `${COMPANY.name}'s ideal customer is a non-technical owner of a small product or service business who is tired of stitching tools together and wants one system they can run themselves.` },
+      { type: 'callout', text: `${COMPANY.name}'s ideal customer is a non-technical owner of a micro business, of any kind, who runs it through DMs and texts today and wants customers to book and pay without the back-and-forth.` },
       { type: 'text', text: `This is the customer ${COMPANY.name} is built for, and the one the MVP already supports. All ${TRACTION.activeUsers} people who have signed up fit this profile, and everyone who has shown interest so far is non-technical. Everyone on a paid plan came to ${COMPANY.name} because of the problem below.` },
       { type: 'rows', items: [
-        { title: 'Who',                 text: 'Non-technical owner-operators of small product or service businesses with 1 to 5 people, in Canada, starting in Alberta.' },
+        { title: 'Who',                 text: 'Non-technical owners of micro businesses of every kind (senior care, babysitting, dog walking, massage, nails, hair, painting, roofing, landscaping, baking and more), 1 to 5 people, in Canada, starting in Calgary and Alberta.' },
         { title: 'Role',                text: 'The owner, who also runs the website, orders, email and bookkeeping.' },
-        { title: 'Trigger',             text: 'Ease of use, and consolidating several tools into one login.' },
-        { title: 'Pain',                text: 'Three or more disconnected tools, or outgrowing a WordPress, Shopify or Wix site.' },
-        { title: 'Current alternative', text: 'Shopify, WordPress, Wix, Mailchimp and spreadsheets stitched together.' },
-        { title: 'Fit signals',         text: 'Uses three or more tools, is moving off WordPress, Shopify or Wix, and sells products or services directly to customers.' },
+        { title: 'Trigger',             text: 'Too many DMs per booking, slow payment, or a website they could not finish.' },
+        { title: 'Pain',                text: 'Bookings and payments handled by hand through DMs, texts, e-transfers and cash.' },
+        { title: 'Current alternative', text: 'Instagram and Facebook DMs, texts, Facebook Marketplace, link-in-bio pages, or a half-built Wix or Shopify site.' },
+        { title: 'Fit signals',         text: 'Says \"DM to book\" or \"DM for price\", sells at markets or door to door, or has tried and stalled on building a website.' },
         { title: 'Not a fit today',     text: 'Technical owners, who feel little pain juggling several tools; businesses with 20 or more staff; and enterprise.' },
       ] },
     ]; },
@@ -131,9 +130,9 @@ The module system means merchants enable only what their business needs. The sid
     number: "08",
     title: "Business Model",
     get content() {
-      return `Primary revenue comes from subscription plans: a Free plan with minimal storage, then Starter at ${PRICING.starter} per month, Grow at ${PRICING.growth} per month, and Pro at ${PRICING.pro} per month. Grow and Pro include a ${PRICING.trialDays}-day free trial. Subscription revenue today is ${usd(TRACTION.mrr)} per month from ${TRACTION.paidUsers} paying merchants.
+      return `Primary revenue comes from subscription plans: a Free plan with minimal storage, then Starter at ${PRICING.starter} per month, Grow at ${PRICING.growth} per month, and Pro at ${PRICING.pro} per month. The Free plan has no time limit and is how most owners try ${COMPANY.name}; Grow and Pro also include a ${PRICING.trialDays}-day free trial. Subscription revenue today is ${usd(TRACTION.mrr)} per month from ${TRACTION.paidUsers} paying merchants.
 
-Secondary revenue comes from a platform transaction fee (${PRICING.transactionFee}) on each sale processed through Stripe Connect, the same model as Shopify, and one that aligns platform revenue directly with merchant success. Transaction fees are live and tracked separately from subscriptions.
+Secondary revenue comes from a platform fee on sales processed through Stripe Connect (${PRICING.transactionFee}), which aligns platform revenue directly with merchant success. Transaction fees are live and tracked separately from subscriptions.
 
 Future revenue streams include a premium theme marketplace, a third-party app ecosystem with commission, and white-label licensing for agencies and operators.
 
@@ -146,9 +145,9 @@ Unit economics (modelled, not measured): average revenue per merchant is ${usd(U
     number: "09",
     title: "Competitive Landscape",
     get blocks() { return [
-      { type: 'text', text: `Shopify is the largest ecommerce ecosystem but was built for retailers, not makers. It has no native ingredient management, batch costing, or CRM. Its app ecosystem adds cost and integration friction at every step.` },
-      { type: 'text', text: `Squarespace is design-first and business-second. No ecommerce depth, no back-office tools, and booking requires third-party integration. Kajabi serves digital products and courses at $150–400/month, overkill for most small merchants with no physical ecommerce or production costing. HoneyBook and Dubsado serve service business CRM and invoicing but have no storefront or ecommerce capability.` },
-      { type: 'text', text: `${COMPANY.name}'s advantages are integrated operations that work on day one, built-in production costing (Shopify has none natively), radically isolated theming, and AI-native architecture designed for external access from day one.` },
+      { type: 'text', text: `${COMPANY.name}'s real competition is the way micro businesses work today: DMs, texts, cash and e-transfers. The software rivals each solve one piece of that.` },
+      { type: 'text', text: `Durable is the closest all-in-one rival for service businesses: an AI website with a simple CRM and bookings, but no shop, shipping or invoices. ManyChat automates DM replies on Instagram and other apps, but customers still end up booking and paying by hand. Link-in-bio and contact-card tools such as Everstall and Beacons give a free page or card, then stop there. Large platforms like Shopify and Squarespace are built for owners who are ready to manage a store, not for a dog walker or a nail tech.` },
+      { type: 'text', text: `${COMPANY.name}'s advantages: one link where customers book, buy and pay; website, bookings, shop, payments and invoices on one login; set up for non-technical owners; and a free Beacon card that brings owners in before they pay.` },
       { type: 'label', text: 'Competitor Watch' },
       { type: 'competitors', items: COMPETITOR_WATCH },
     ]; },
@@ -169,8 +168,8 @@ Unit economics (modelled, not measured): average revenue per merchant is ${usd(U
       {
         type: 'weakness',
         title: 'No strong brand identity',
-        challenge: `${WORDING.weakness} The current name and identity are not distinctive enough to build awareness on their own.`,
-        mitigation: `A rename and brand identity project is part of the use of funds (about 10% of the investment). Branding is also one of the first hires planned at Stage 3.`,
+        challenge: `The company has just renamed to ${COMPANY.name}, with a new logo, colours and mascot. The name is still unknown.`,
+        mitigation: `Short videos on social media every week, live merchant sites as proof, and in-person demos to groups that serve micro businesses. Branding is one of the first hires planned at Stage 3.`,
       },
       {
         type: 'weakness',
@@ -182,7 +181,7 @@ Unit economics (modelled, not measured): average revenue per merchant is ${usd(U
         type: 'weakness',
         title: 'Limited marketing reach',
         challenge: `${COMPANY.name} is an unknown brand entering a market where Shopify and Squarespace have years of brand equity, and there is no paid marketing yet.`,
-        mitigation: `The go-to-market strategy is deliberately narrow: Alberta makers and independent brands first. Word-of-mouth within tight craft and small business communities travels faster than paid advertising. Live merchant sites are the primary proof in Year 1.`,
+        mitigation: `The go-to-market strategy is deliberately narrow: micro businesses in Calgary and Alberta first, met in person. Word-of-mouth within tight craft and small business communities travels faster than paid advertising. Live merchant sites are the primary proof in Year 1.`,
       },
       {
         type: 'weakness',
@@ -210,7 +209,7 @@ Unit economics (modelled, not measured): average revenue per merchant is ${usd(U
           `Low overhead: solo founder, fast iteration cycle`,
         ],
         weaknesses: [
-          `No strong brand identity yet; a rename is planned`,
+          `New brand (${COMPANY.name}), not yet known`,
           `Very early traction: ${TRACTION.paidUsers} paying merchants is a signal, not a proven conversion rate`,
           `Single founder, operational concentration risk`,
           `No dedicated sales, marketing, or support function`,
@@ -221,13 +220,13 @@ Unit economics (modelled, not measured): average revenue per merchant is ${usd(U
           `Canadian small business digital adoption accelerating post-pandemic`,
           `Government grants available (CDAP, Alberta Innovates, Business Link)`,
           `Shopify price increases creating merchant dissatisfaction`,
-          `Underserved niche: makers with no platform built specifically for them`,
-          `Growing maker economy and independent brand movement in ${COMPANY.location.split(',')[1]?.trim() || 'Alberta'}`,
+          `Underserved: micro businesses running on DMs, with no platform built for them`,
+          `Growing number of self-employed and side businesses in ${COMPANY.location.split(',')[1]?.trim() || 'Alberta'}`,
           `AI-enhanced features represent a clear product roadmap advantage`,
         ],
         threats: [
           `Shopify and Squarespace have significantly larger development resources`,
-          `A weak brand identity makes it harder to stand out in a crowded market`,
+          `A new brand has to earn trust in a crowded market`,
           `Market education required, customers may not know a better option exists`,
           `Potential for well-funded competitor to enter the same niche`,
           `Dependency on third-party infrastructure (Supabase, Stripe)`,
@@ -241,13 +240,13 @@ Unit economics (modelled, not measured): average revenue per merchant is ${usd(U
     number: "10",
     title: "Marketing & Sales Strategy",
     get content() {
-      return `Stage 1 targets ${n(ST1.payingUsers)} paying merchants through the current ${TRACTION.activeUsers} active users, live merchant sites as proof, and word of mouth. The goal is to learn fast, fix what breaks, and earn referrals. A merchant who replaces Shopify, Mailchimp, and a costing spreadsheet with one platform tells other merchants.
+      return `So far, every paying merchant was found in person: at markets, door to door, through networking and at a YWCA demo, alongside more than 300 cold DMs and cold calls. Showing the product in person converts best (about 1 in 6 in a recent week), and no paid marketing has been used.
 
-The primary target in this stage is beauty brands, small product makers, and service businesses in Alberta and British Columbia who currently stitch together several tools.
+Stage 1 targets ${n(ST1.payingUsers)} paying merchants. The main channel is presenting to groups that already gather micro businesses, such as market organizers, business cohorts and community organizations in Calgary and nearby, plus live merchant sites and testimonials as proof. The pitch leads with the result: customers book and pay without the DMs, and the time to get paid fell from about two weeks to 18 minutes.
 
-Stage 2 targets ${n(ST2.payingUsers)} paying merchants through Instagram and TikTok content showcasing real storefronts, presence in Canadian small business communities, outreach to women in business networks and maker communities in Alberta, and case studies from live merchants.
+Stage 2 targets ${n(ST2.payingUsers)} paying merchants through short videos on Instagram, TikTok and other networks showing real micro businesses (a nail tech, a landscaper, a cleaner), the free Beacon card as a way in, and referrals from happy merchants.
 
-Stage 3 targets ${n(ST3.payingUsers)} paying merchants through paid acquisition on Meta and Google once unit economics are validated, CAC, LTV, and churn confirmed from real cohort data. Marketing and branding hires follow Stage 3.`;
+Stage 3 targets ${n(ST3.payingUsers)} paying merchants through paid ads on Meta and Google once the numbers are proven: cost to win a customer, lifetime value and churn from real data. Marketing and branding hires follow Stage 3.`;
     },
   },
 
@@ -261,7 +260,7 @@ Stage 3 targets ${n(ST3.payingUsers)} paying merchants through paid acquisition 
       { type: 'label', text: 'Staffing' },
       { type: 'text', text: `Current stage: single founder handles all product development, design, customer support, and business operations, sustainable through Stage 1 and into Stage 2. First planned hires follow Stage 3 (${n(ST3.payingUsers)} paying merchants): marketing and branding first, then engineering and customer success, funded by the investment round.` },
       { type: 'label', text: 'Distribution' },
-      { type: 'text', text: `Direct to merchants via the web application at ${COMPANY.url}. No intermediary or reseller. Year 1 acquisition channels: direct referral from live merchants, organic search, social media (Instagram, TikTok targeting maker communities), and presence at Alberta craft and maker markets.` },
+      { type: 'text', text: `Direct to merchants via the web application at ${COMPANY.url}. No intermediary or reseller. Year 1 acquisition channels: in-person demos and presentations to micro business groups, referrals from live merchants, short videos on social media, organic search, and Alberta markets.` },
       { type: 'label', text: 'Legal Structure' },
       { type: 'text', text: `${COMPANY.legalStructure}. Federal incorporation under the Canada Business Corporations Act planned at or before public launch, providing liability protection, a cleaner structure for future investment, and the ability to enter contracts independently of the founder.` },
       { type: 'label', text: 'Licenses, Tax & Compliance' },
@@ -281,7 +280,7 @@ Stage 3 targets ${n(ST3.payingUsers)} paying merchants through paid acquisition 
       { type: 'label', text: 'Customer Service and Refund Policy' },
       { type: 'bullets', items: [
         'The Free plan never expires. Storage is capped, so owners can explore the features and set up a landing page before paying.',
-        `The ${TRIAL.plans.join(' and ')} plans start with a ${TRIAL.days}-day trial.`,
+        `The ${TRIAL.plans.join(' and ')} plans start with a ${TRIAL.days}-day free trial.`,
         'Merchants can cancel at any time. The plan stays active until the end of the period already paid for, and no further charge is made.',
         'Subscription payments are not refunded in the usual course. Refunds are made where there is a clear reason, such as a duplicate charge.',
         'Merchants own their data and can export it.',
@@ -318,7 +317,9 @@ Stage 3 targets ${n(ST3.payingUsers)} paying merchants through paid acquisition 
     get content() {
       return `The product is live at MVP, and the first official user joined on September 2, 2026. ${TRACTION.activeUsers} users are actively using the platform and ${TRACTION.paidUsers} have converted to paid, for ${usd(TRACTION.mrr)} in monthly subscription revenue. ${TRACTION.paidUsers} of ${TRACTION.activeUsers} is an early signal, not a conversion rate. Transaction fees are on and tracked separately. No paid marketing has been used.
 
-What is live: storefront, cart and checkout, connected shipping, scheduling, and Stripe Connect payments. Multi-tenant database with Row-Level Security. Dual authentication covering merchants and buyers as completely separate identity pools. Fastify REST API with products, orders, customers, and inventory. Merchant admin dashboard. Costing (Pulse) with ingredients, suppliers, batch costing, packaging design studio, QuickBooks integration, and financial dashboard. Customers (Constellation) with customer overview, segments, journey tracking, and engagement analytics. Tasks and calendar (Compass). Email, blog, FAQ, legal, newsletter, hero, banner, and reviews.`;
+Every paying merchant came from meeting in person, and each one had tried and struggled to set up a website before. For them, the time from first contact to getting paid fell from about two weeks to one hour, and then to 18 minutes.
+
+What is live: websites with ${PLATFORM.themes} designs, online booking with deposits, a shop with cart, checkout and shipping labels, Stripe Connect payments, invoices, customers and orders, custom domains, blog, reviews, FAQ, and the free Beacon card.`;
     },
   },
 

@@ -20,7 +20,7 @@ export const PRODUCT = {
 // Themes (confirmed). Each is a fully unique experience: no shared UI primitives or visual leakage between themes.
 // Storefront themes and admin themes are separate sets; the 5th storefront theme is in progress.
 export const THEMES = {
-  liveCount: 4,
+  liveCount: 11, // founder 12-21: 11 buyer themes live (#12 in progress)
   adminCount: 3,
   inProgress: ['Soft Matter (claymorphism)'],
   admin: ['Pink', 'Midnight Ledger', 'Bare'],
@@ -100,7 +100,7 @@ export const SALE_FEE = { paid: 0, free: 2 };
 export const TRANSACTION_FEE = '0% on paid plans, 2% on Free';
 // Free plan: the Beacon card plus a small landing page. It is the way in to Starter, not a plan to sell on.
 export const FREE_PLAN = { name: 'Free', price: 0, note: 'Beacon card + landing page' };
-export const TRIAL = { days: 0, plans: [] }; // no trial: the Free plan replaced it
+export const TRIAL = { days: 3, plans: ['Grow', 'Pro'] }; // founder 12-24: Grow and Pro keep a 3-day trial; Starter has none, the Free plan (no time limit) is how owners try Kambrel
 export const ARPU_TODAY = 29.99; // real: all five paying merchants are on Starter
 // Illustrative mix: 60% Starter / 30% Grow / 10% Pro = $42.98, shown as $43
 export const ARPU_MIX = Math.round(0.6 * 29.99 + 0.3 * 49.97 + 0.1 * 99.99);
@@ -248,9 +248,30 @@ export const OPEN_QUESTIONS = [
 ];
 
 // ── Competitor watch ─────────────────────────────────────────────────────────────────
-// Companies we track. Add a row here and it shows in the business plan (competitive landscape).
+// Companies we track, closest rivals first (the plan shows the first 3, then "Show all"). Add a row here and it shows in the business plan (competitive landscape).
 // Keep each cell short and checked against the company's own site; say "none shown on their site" rather than "none".
 export const COMPETITOR_WATCH = [
+  {
+    name: 'Durable',
+    url: 'https://durable.com',
+    does: 'An AI website builder for small businesses that also includes a simple CRM, online booking synced to a calendar, paid bookings and review requests. Free plan, then Launch at $25/month and Grow at $49/month (USD).',
+    differs: `Closest all-in-one rival for service businesses. No online store, shipping, invoicing or digital card are shown on their site. ${BRAND.name} adds selling products, invoices and a free Beacon card on the same login.`,
+    ahead: 'AI writes the whole site in seconds, built-in SEO and local directory listings, and strong brand awareness.',
+  },
+  {
+    name: 'ManyChat',
+    url: 'https://manychat.com',
+    does: 'Chat automation for Instagram, TikTok, Messenger, WhatsApp, Telegram, SMS and email: auto-replies to comments and DMs, keyword flows, broadcasts and AI replies. Free, then $14 to $139/month (USD, yearly).',
+    differs: `Automates the DM conversation but has no website, bookings calendar, store, payments or invoices of its own. ${BRAND.name} ends the DM back-and-forth by sending customers to a place where they book and pay.`,
+    ahead: 'The default tool for DM automation on Instagram, a very large user base and deep channel coverage.',
+  },
+  {
+    name: 'Everstall',
+    url: 'https://everstall.com',
+    does: 'A free digital contact card behind a printed QR sticker. Scanning saves the owner\'s number in one tap, with call and WhatsApp buttons, an optional "Leave your number" form, and many colour and font choices.',
+    differs: `Does the same job as ${BRAND.name}'s free Beacon card, but stops there: no website, bookings, store or payments are shown on their site. Beacon is the first step into a full back office.`,
+    ahead: 'Free with no card needed, a printed sticker that works offline, and a lead list owners can download.',
+  },
   {
     name: 'Khaime',
     url: 'https://khaime.com',
@@ -292,5 +313,12 @@ export const COMPETITOR_WATCH = [
     does: 'A drag-and-drop online store builder from Zoho with ready-made themes, unified online and offline inventory, email campaigns and no transaction fees. Part of the Zoho suite, which also offers CRM, bookings, calendar and marketing automation.',
     differs: `Zoho offers these as separate products in a large suite that the owner chooses and connects. ${BRAND.name}'s modules share one database and one login from day one, set up for a non-technical owner.`,
     ahead: 'A very large suite and brand, deep tools for companies that grow, and no transaction fees.',
+  },
+  {
+    name: 'Rella',
+    url: 'https://getrella.com',
+    does: 'A workspace for social media managers and agencies: content calendar and auto-posting, tasks, a client approval portal, analytics, keyword-triggered DM automations and an AI assistant.',
+    differs: `Built for managing social content, not running the business. No website, bookings, store, payments or invoices are shown on their site. ${BRAND.name} is where the customer books and pays after they find the business on social.`,
+    ahead: 'Polished social scheduling and approvals, named brand customers, and a 14-day free trial on every plan.',
   },
 ];

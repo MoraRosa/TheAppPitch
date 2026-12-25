@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 import { K, FONTS, EASE } from '../tokens.js';
 import { SlideChrome, Eyebrow, Headline, Rise, serifAccent, useTimeline } from '../parts.jsx';
 import { play } from '../sound.js';
-import { PLANS, FREE_PLAN, SALE_FEE, TRACTION_FACTS } from '../../data/facts.js';
+import { PLANS, FREE_PLAN, SALE_FEE, TRACTION_FACTS, TRIAL } from '../../data/facts.js';
 
 const WHAT = {
   free:    ['Beacon digital card', 'Simple landing page', `${SALE_FEE.free}% per sale`],
@@ -47,6 +47,11 @@ export default function BusinessModel({ index, total }) {
                   All {TRACTION_FACTS.paidUsers} paying customers today
                 </motion.div>
               )}
+              {TRIAL.plans.some(p => p.toLowerCase() === c.id) && (
+                <div style={{ position: 'absolute', left: 38, bottom: 34, fontFamily: FONTS.mono, fontSize: 16, letterSpacing: '0.1em', textTransform: 'uppercase', color: K.mute }}>
+                  {TRIAL.days}-day free trial
+                </div>
+              )}
               {c.id === 'free' && (
                 <div style={{ position: 'absolute', left: 38, bottom: 34, fontFamily: FONTS.mono, fontSize: 16, letterSpacing: '0.1em', textTransform: 'uppercase', color: K.mute }}>
                   The way in
@@ -59,7 +64,7 @@ export default function BusinessModel({ index, total }) {
 
       <Rise delay={2.6} style={{ position: 'absolute', left: 96, right: 96, bottom: 90, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
         <div style={{ fontFamily: FONTS.serif, fontStyle: 'italic', fontSize: 46 }}>People pay more to have the problem solved, not to be handed tools.</div>
-        <div style={{ fontFamily: FONTS.mono, fontSize: 17, letterSpacing: '0.1em', textTransform: 'uppercase', color: K.mute }}>Monthly, CAD · no trial</div>
+        <div style={{ fontFamily: FONTS.mono, fontSize: 17, letterSpacing: '0.1em', textTransform: 'uppercase', color: K.mute }}>Monthly, CAD</div>
       </Rise>
     </div>
   );
